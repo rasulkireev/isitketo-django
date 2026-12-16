@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- Support Cloudflare R2 media uploads and separate public image URLs while retaining existing storage defaults.
+
 ## 2026-10-08
 
 - Add IndexNow ownership verification and automatic post-deployment/hourly public
