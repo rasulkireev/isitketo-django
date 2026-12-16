@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 
 import environ
+from isitketo.media_storage import media_config
 
 import logfire
 from isitketo.logging_utils import scrubbing_callback
@@ -161,7 +162,7 @@ STATICFILES_DIRS = [
     BASE_DIR.joinpath("frontend/build"),
 ]
 
-bucket_name = f"isitketo-{ENVIRONMENT}"
+bucket_name = env("AWS_S3_BUCKET_NAME", default=f"isitketo-{ENVIRONMENT}")
 
 MESSAGE_STORAGE = "django.contrib.messages.storage.session.SessionStorage"
 STORAGES = {
@@ -180,8 +181,10 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
+MEDIA_URL, STORAGES["default"]["OPTIONS"] = media_config(
+    STORAGES["default"]["OPTIONS"], env("R2_MEDIA_HOST", default="")
+)
 
-MEDIA_URL = f"{env('AWS_S3_ENDPOINT_URL')}/{bucket_name}/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media/")
 
 WEBPACK_LOADER = {
