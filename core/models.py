@@ -48,6 +48,13 @@ class ProductTag(BaseModel):
     tag = models.ForeignKey(Tag, on_delete=models.CASCADE)
 
 
+class BlogPostQuerySet(models.QuerySet):
+    def one_per_slug(self):
+        """Keep only the newest post for each slug. Slugs are not unique, but each has one public URL."""
+        newest = BlogPost.objects.order_by().values("slug").annotate(newest=models.Max("pk")).values("newest")
+        return self.filter(pk__in=newest)
+
+
 class BlogPost(BaseModel):
     title = models.CharField(max_length=250)
     description = models.TextField(blank=True)
@@ -56,6 +63,8 @@ class BlogPost(BaseModel):
     content = models.TextField()
     icon = models.ImageField(upload_to="blog_post_icons/", blank=True)
     image = models.ImageField(upload_to="blog_post_images/", blank=True)
+
+    objects = BlogPostQuerySet.as_manager()
 
     def __str__(self):
         return self.title

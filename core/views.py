@@ -227,6 +227,7 @@ def newsletter_signup(request):
 
 class BlogView(ListView):
     model = BlogPost
+    queryset = BlogPost.objects.one_per_slug()
     template_name = "blog/blog_posts.html"
     context_object_name = "blog_posts"
     ordering = "-created_at"
@@ -234,5 +235,6 @@ class BlogView(ListView):
 
 class BlogPostView(DetailView):
     model = BlogPost
+    queryset = BlogPost.objects.one_per_slug()
     template_name = "blog/blog_post.html"
     context_object_name = "blog_post"

@@ -17,6 +17,8 @@ def submit_blog_post(request: HttpRequest, data: BlogPostIn):
     user = getattr(request, "auth", None)
     if not user or not getattr(user, "is_superuser", False):
         return BlogPostOut(status="error", message="Forbidden: superuser access required."), 403
+    if BlogPost.objects.filter(slug=data.slug).exists():
+        return BlogPostOut(status="error", message=f"A blog post with the slug '{data.slug}' already exists.")
     try:
         BlogPost.objects.create(
             title=data.title,

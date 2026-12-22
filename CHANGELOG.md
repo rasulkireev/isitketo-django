@@ -2,6 +2,10 @@
 
 ## 2026-12-22
 
+- Correct wrong keto answers for tamarind, dragon fruit, sugar-free Halls and three Captain Morgan rums, using USDA
+  FoodData Central and DailyMed labels. Each page now states its serving size, source and correction.
+- Fix the server error on two blog posts that share a slug with another post. The newest post is shown, each slug is
+  listed once in the blog and sitemap, and the blog API rejects a slug that is already used.
 - Keep the hourly IndexNow check active when the repository is idle. GitHub had disabled it on 2026-12-07.
 
 ## 2026-12-16
