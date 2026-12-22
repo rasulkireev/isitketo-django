@@ -49,6 +49,19 @@ def test_correction_never_overwrites_a_later_edit():
     assert product.full_description == "Old text"
 
 
+@pytest.mark.django_db
+def test_reversing_never_overwrites_a_later_edit():
+    product = make_product("tamarind")
+    migration.correct_answers(apps, None)
+    product.refresh_from_db()
+    product.full_description = "Edited by a person."
+    product.save()
+    migration.restore_answers(apps, None)
+    product.refresh_from_db()
+    assert product.full_description == "Edited by a person."
+    assert product.rating == 2
+
+
 @pytest.mark.parametrize(
     "slug, carbs, fiber, rows",
     [

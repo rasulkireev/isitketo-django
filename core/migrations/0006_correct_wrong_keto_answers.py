@@ -8,7 +8,8 @@ Sources, all read on 2026-12-22:
 - Sugar-free Halls: DailyMed labels for Honey Lemon, Cherry and Mountain Menthol.
 
 Each row is changed only while it still shows the wrong text read on that date, so a later
-edit is never overwritten. The previous values stay in ``data`` and are restored on reverse.
+edit is never overwritten. The previous values stay in ``data``. Reversing restores them, unless
+the page was edited after the correction.
 """
 
 from django.db import migrations
@@ -217,6 +218,9 @@ def restore_answers(apps, schema_editor):
         data = dict(product.data or {})
         backup = data.pop(BACKUP_KEY, None)
         if backup is None:
+            continue
+        if any(getattr(product, field) != CORRECTIONS[product.slug][field] for field in FIELDS):
+            print(f"\n  Kept {product.slug}: the page was edited after the correction.")
             continue
         for field in FIELDS:
             setattr(product, field, backup[field])
