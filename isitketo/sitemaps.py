@@ -51,7 +51,7 @@ class ProductCategoriesSitemap(sitemaps.Sitemap):
 sitemaps = {
     "static": StaticViewSitemap,
     "blog": GenericSitemap(
-        {"queryset": BlogPost.objects.order_by("pk"), "date_field": "updated_at"},
+        {"queryset": BlogPost.objects.one_per_slug().order_by("pk"), "date_field": "updated_at"},
         priority=0.95,
         protocol="https",
     ),
