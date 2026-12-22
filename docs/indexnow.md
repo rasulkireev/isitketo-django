@@ -33,7 +33,9 @@ An application management command is also available:
 `python manage.py submit_indexnow --dry-run`.
 Run or rerun the **IndexNow public URL changes** workflow for production operations;
 its GitHub cache retains the last successful checkpoint. Local state is separate.
-The workflow has read-only repository permissions and serialized execution.
+The workflow reads repository contents, runs serially, and has Actions write access
+only to re-enable itself: GitHub otherwise stops schedules after 60 idle days, which
+silently paused notifications on 2026-12-07.
 
 ## Limits
 

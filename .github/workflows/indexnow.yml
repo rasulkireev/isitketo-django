@@ -8,6 +8,7 @@ on:
     types: [completed]
     branches: [main]
 permissions:
+  actions: write
   contents: read
 concurrency:
   group: isitketo-indexnow
@@ -38,3 +39,10 @@ jobs:
         with:
           path: indexnow-state.json
           key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      # GitHub disables scheduled workflows after 60 days without repository activity.
+      # Enabling this workflow again on each run resets that timer.
+      - name: Keep the schedule active
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow.yml/enable"
