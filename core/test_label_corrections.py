@@ -15,7 +15,11 @@ migration = import_module("core.migrations.0007_correct_propel_and_snickers_prot
 
 def make_product(slug, **overrides):
     values = {"name": slug, "full_description": "Old text", **migration.CORRECTIONS[slug]["expect"], **overrides}
-    return Product.objects.create(slug=slug, data={"food_id": "1"}, **values)
+    updated_at = values.pop("updated_at")
+    product = Product.objects.create(slug=slug, data={"food_id": "1"}, **values)
+    Product.objects.filter(pk=product.pk).update(updated_at=updated_at)  # save() would set the current time.
+    product.refresh_from_db()
+    return product
 
 
 def structured_data(rf, template_name, **context):
@@ -53,11 +57,13 @@ def test_correction_applies_and_reverses(slug):
 
 @pytest.mark.django_db
 def test_correction_never_overwrites_a_later_edit():
-    product = make_product("propel", short_description="Edited by a person.")
+    product = make_product("propel")
+    product.full_description = "Edited by a person."
+    product.save()
     migration.correct_answers(apps, None)
     product.refresh_from_db()
-    assert product.short_description == "Edited by a person."
-    assert product.full_description == "Old text"
+    assert product.full_description == "Edited by a person."
+    assert product.short_description == migration.CORRECTIONS["propel"]["expect"]["short_description"]
 
 
 @pytest.mark.django_db

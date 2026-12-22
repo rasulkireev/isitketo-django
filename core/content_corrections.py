@@ -4,8 +4,8 @@ A correction is a dict keyed by product slug::
 
     {"expect": {field: current live value}, field: new value, ...}
 
-A page is changed only while it still shows the values in ``expect``, so a later edit is never
-overwritten. The previous values are kept in ``Product.data`` under ``backup_key``. Applied
+A page is changed only while it still has the values in ``expect``. Include the live ``updated_at``
+(the sitemap shows it), so that any later edit, even one to the body alone, is never overwritten. The previous values are kept in ``Product.data`` under ``backup_key``. Applied
 migrations import these helpers, so keep their behaviour stable.
 """
 
