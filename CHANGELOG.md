@@ -6,6 +6,7 @@
   serving and the sweeteners from the labels.
 - Correct the Snickers Hi Protein page: the US bar has 3 g of added sugars, not a high amount. Add US and European label
   figures and answer whether the bar fits a low-carb diet.
+- Let wide tables on food pages scroll sideways on phones instead of cutting off the last column.
 - Fix the structured data on food pages (dates are now ISO 8601) and blog posts (line breaks no longer break the JSON).
 
 ## 2026-12-22
