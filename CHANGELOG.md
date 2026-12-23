@@ -2,6 +2,12 @@
 
 ## 2026-12-23
 
+- Publish "How Much Fruit Can You Eat on Keto?", with the amount of 25 fruits that has about 5 g of net carbs, from USDA
+  FoodData Central. Fruit pages link to it.
+- Correct the grapes page: a cup of common seedless grapes has about 26 g of net carbs, not 15 g.
+- Correct the plums and figs pages: dried plums and figs are high in carbs even without added sugar, and plums are not
+  among the lowest-carb fruits.
+- Show the publication date on blog posts, and let wide tables in them scroll sideways on phones.
 - Correct the Propel page: the powder packets have less than 1 g of carbs each, so they fit keto. Add the carbs per
   serving and the sweeteners from the labels.
 - Correct the Snickers Hi Protein page: the US bar has 3 g of added sugars, not a high amount. Add US and European label

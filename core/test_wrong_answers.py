@@ -79,6 +79,7 @@ def test_net_carb_tables_match_the_source(slug, carbs, fiber, rows):
 
 @pytest.mark.django_db
 def test_duplicate_blog_slug_shows_the_newest_post_once(client, rf):
+    BlogPost.objects.all().delete()  # Migrations publish posts too.
     BlogPost.objects.create(title="Older post", slug="same", tags="", content="Old body")
     BlogPost.objects.create(title="Newer post", slug="same", tags="", content="New body")
     BlogPost.objects.create(title="Other post", slug="other", tags="", content="Other body")
@@ -100,4 +101,4 @@ def test_blog_api_rejects_a_slug_already_in_use(rf):
     request.auth = SimpleNamespace(is_superuser=True, username="admin")
     data = BlogPostIn(title="Second", description="", slug="same", tags="", content="Body")
     assert submit_blog_post(request, data).status == "error"
-    assert BlogPost.objects.count() == 1
+    assert BlogPost.objects.filter(slug="same").count() == 1
