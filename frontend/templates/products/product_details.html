@@ -72,6 +72,11 @@
     <div class="overflow-x-auto mb-8 max-w-none prose prose-lg">
       {{ object.full_description | markdown | safe }}
     </div>
+    {% if object.category|lower == "fruits" %}
+      <p class="mb-8 prose prose-lg">
+        Compare portions: <a href="{% url 'blog_post' 'how-much-fruit-can-you-eat-on-keto' %}">how much fruit can you eat on keto?</a>
+      </p>
+    {% endif %}
   </div>
 
   <div id="TA_AD_CONTAINER">
