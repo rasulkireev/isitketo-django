@@ -113,8 +113,8 @@
       "@id": "https://{{ request.get_host }}/{{ object.slug }}"
     },
     "image": "{% if object.image %}{{ object.image.url }}{% elif object.ai_generated_image %}{{ object.ai_generated_image.url }}{% endif %}",
-    "datePublished": "{{ object.created_at }}",
-    "dateModified": "{{ object.updated_at }}",
+    "datePublished": "{{ object.created_at|date:'c' }}",
+    "dateModified": "{{ object.updated_at|date:'c' }}",
     "author": {
       "@type": "Organization",
       "name": "Is It Keto",
@@ -131,8 +131,8 @@
         "url": "{% static 'vendors/images/logo.png' %}"
       }
     },
-    "headline": "{% if object.has_plural_title %}Are{% else %}Is{% endif %} {{ object.name }} Keto Friendly?",
-    "description": "Answer: {{ object.short_description }}"
+    "headline": "{% if object.has_plural_title %}Are{% else %}Is{% endif %} {{ object.name|escapejs }} Keto Friendly?",
+    "description": "Answer: {{ object.short_description|escapejs }}"
   }
 </script>
 {% endblock schema %}

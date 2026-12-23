@@ -48,9 +48,9 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "{{ blog_post.title }}",
-    "description": "{{ blog_post.description }}",
-    "image": "https://osig.app/g?site=x&style=base&font=markerfelt&title={{ blog_post.title }} | Is It Keto Blog&subtitle={{ blog_post.description }}",
+    "headline": "{{ blog_post.title|escapejs }}",
+    "description": "{{ blog_post.description|escapejs }}",
+    "image": "https://osig.app/g?site=x&style=base&font=markerfelt&title={{ blog_post.title|urlencode }} | Is It Keto Blog&subtitle={{ blog_post.description|urlencode }}",
     "url": "https://{{ request.get_host }}{{ blog_post.get_absolute_url }}",
     "datePublished": "{{ blog_post.created_at|date:'c' }}",
     "dateModified": "{{ blog_post.updated_at|date:'c' }}",
@@ -67,7 +67,7 @@
         "url": "https://{{ request.get_host }}{% static 'vendors/images/logo.png' %}"
       }
     },
-    "articleBody": "{{ blog_post.content|replace_quotes|safe }}",
+    "articleBody": "{{ blog_post.content|escapejs }}",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://{{ request.get_host }}{{ blog_post.get_absolute_url }}"

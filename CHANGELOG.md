@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23
+
+- Correct the Propel page: the powder packets have less than 1 g of carbs each, so they fit keto. Add the carbs per
+  serving and the sweeteners from the labels.
+- Correct the Snickers Hi Protein page: the US bar has 3 g of added sugars, not a high amount. Add US and European label
+  figures and answer whether the bar fits a low-carb diet.
+- Fix the structured data on food pages (dates are now ISO 8601) and blog posts (line breaks no longer break the JSON).
+
 ## 2026-12-22
 
 - Correct wrong keto answers for tamarind, dragon fruit, sugar-free Halls and three Captain Morgan rums, using USDA
