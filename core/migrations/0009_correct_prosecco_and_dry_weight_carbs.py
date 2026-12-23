@@ -25,7 +25,7 @@ EU_RULES = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019
 KETO_LIMIT = "[20 to 50 g a day](https://pubmed.ncbi.nlm.nih.gov/29763005/)"
 ALCOHOL_SAFETY = (
     "If you take insulin or a sulfonylurea for diabetes, drinking alcohol can cause "
-    "[low blood glucose](https://diabetes.org/health-wellness/alcohol-and-diabetes)."
+    "[low blood glucose](https://diabetes.org/health-wellness/alcohol-and-diabetes), even hours after your last drink."
 )
 
 SUGAR_TABLE = """| Word on the label | Sugar per liter | 5 fl oz glass | 750 ml bottle |
@@ -43,7 +43,7 @@ PROSECCO = f"""The sweetness word on the bottle tells you how much sugar is in t
 
 {SUGAR_TABLE}
 
-We worked out the glass and bottle amounts from the limits per liter. The wine may differ from its label by up to 3 g per liter.
+We worked out the glass and bottle amounts from the limits per liter. If a label states an amount of sugar, the wine may differ from it by up to 3 g per liter, but it must still meet the limit for its sweetness word.
 
 ### Which Prosecco has the least sugar?
 
@@ -66,7 +66,7 @@ Not if the label has the same word. [Champagne](/champagne) uses the same scale,
 *Correction, December 24, 2026: this page used to say that Prosecco has 12 to 17 g of carbs per 5 oz glass and is not keto-friendly. For an Extra Dry Prosecco, 12 to 17 g is the sugar in a whole liter.*
 """  # noqa: E501
 
-LUNETTA = f"""The nutrition record behind this page lists 2 g of carbs and 110 calories for a 5 fl oz glass of Lunetta Prosecco. We could not find a nutrition label from the producer, so treat those figures as approximate.
+LUNETTA = f"""The nutrition record behind this page lists 2 g of carbs and 110 calories for a 5 fl oz glass of Lunetta Prosecco. We could not find a nutrition label from the producer, so treat those figures as approximate. USDA's general estimate for [sparkling wine]({USDA.format(2710687)}) is higher, at about 3.5 g of carbs.
 
 You can check the sugar yourself. Find the sweetness word on the bottle:
 
@@ -83,7 +83,7 @@ Keto diets often limit carbs to {KETO_LIMIT}, so one glass can fit if you count 
 *Correction, December 24, 2026: this page used to say that Lunetta has 12 to 17 g of carbs per 5 oz glass and is not keto-friendly. Its own nutrition record lists 2 g.*
 """  # noqa: E501
 
-CHAMPAGNE = f"""Most Champagne has some sugar. The word on the label tells you how much. These are the [EU limits]({EU_RULES}), which the [Champagne committee](https://www.champagne.fr/en/about-champagne/how-champagne-is-made/dosage) also describes:
+CHAMPAGNE = f"""Most Champagne has some sugar. The word on the label tells you how much. These are the [EU limits]({EU_RULES}), which the [Champagne committee](https://www.champagne.fr/en/about-champagne/how-champagne-is-made/dosage) also describes, except for Extra Brut:
 
 {SUGAR_TABLE}
 
@@ -146,7 +146,7 @@ KIDNEY_BEANS = f"""The figures depend on whether the beans are cooked or dry:
 
 Net carbs are total carbs minus fiber. Keto diets often limit carbs to {KETO_LIMIT}, so one cup of cooked kidney beans can use up a whole day's limit.
 
-Do not eat kidney beans raw or undercooked. They contain a natural toxin that [soaking and hard boiling destroy](https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food). Canned kidney beans have already been through this.
+Do not eat kidney beans raw or undercooked. They contain a natural toxin that can cause severe vomiting and diarrhea. To destroy it, [soak dried beans for at least 12 hours, then boil them hard for at least 10 minutes](https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food). Canned kidney beans have already been treated this way.
 
 ### Alternatives
 
@@ -177,7 +177,7 @@ CANNED_BLACK_BEANS = f"""USDA lists [canned black beans]({USDA.format(175188)}) 
 | 1/2 cup, 120 g | 11.6 g |
 | 1 cup, 240 g | 23.2 g |
 
-Keto diets often limit carbs to {KETO_LIMIT}. Brands differ, and drained beans have more carbs for the same weight, so check the label on your can.
+Keto diets often limit carbs to {KETO_LIMIT}. Figures are rounded and brands differ, so check the label on your can.
 
 [Black soy beans](/black-soy-beans) have far fewer carbs. For beans you cook yourself, see [black beans](/black-beans).
 
@@ -202,8 +202,8 @@ CORRECTIONS = {
         },
         "rating": 3,
         "short_description": (
-            "A glass of Brut or Extra Dry Prosecco can fit keto. A 5 fl oz glass of Brut has under 1.8 g of sugar, "
-            "and Extra Dry has 1.8 to 2.5 g."
+            "One glass of Brut or Extra Dry Prosecco can fit keto. USDA's estimate for sparkling wine is about 3.5 g "
+            "of carbs per 5 fl oz. Brut has less sugar."
         ),
         "full_description": PROSECCO,
     },
@@ -235,8 +235,8 @@ CORRECTIONS = {
         },
         "rating": 3,
         "short_description": (
-            "A glass of Brut Champagne can fit keto. It has under 1.8 g of sugar per 5 fl oz. "
-            "Demi-Sec has 4.7 to 7.4 g."
+            "One glass of Brut Champagne can fit keto. It has under 1.8 g of sugar per 5 fl oz, and USDA estimates "
+            "about 3.5 g of total carbs for sparkling wine."
         ),
         "full_description": CHAMPAGNE,
     },
@@ -251,8 +251,8 @@ CORRECTIONS = {
             ),
         },
         "short_description": (
-            "One glass of Veuve Clicquot Brut can fit keto. The producer lists 9 g of added sugar per liter, "
-            "or about 1.3 g per 5 fl oz glass."
+            "One glass of Veuve Clicquot Brut can fit keto. It has about 1.3 g of added sugar per 5 fl oz. "
+            "USDA estimates 3.5 g of total carbs for sparkling wine."
         ),
         "full_description": VEUVE,
     },
@@ -262,6 +262,7 @@ CORRECTIONS = {
             "rating": 2,
             "short_description": "Black beans are not keto, as they're loaded with carbs.",
         },
+        "rating": 1,
         "short_description": (
             "Black beans do not fit most keto diets. A cup of cooked black beans has about 26 g of net carbs, "
             "and half a cup has about 13 g."
