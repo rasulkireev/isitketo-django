@@ -24,6 +24,7 @@ import structlog
 from sentry_sdk.integrations.django import DjangoIntegration
 from sentry_sdk.integrations.logging import LoggingIntegration
 from sentry_sdk.integrations.redis import RedisIntegration
+from sentry_sdk.scrubber import DEFAULT_DENYLIST, EventScrubber
 from structlog_sentry import SentryProcessor
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -370,6 +371,8 @@ if SENTRY_DSN and ENVIRONMENT == "prod":
         dsn=SENTRY_DSN,
         environment=ENVIRONMENT,
         send_default_pii=False,
+        # Keep reader addresses from the newsletter form out of error reports.
+        event_scrubber=EventScrubber(denylist=[*DEFAULT_DENYLIST, "email", "email_address"], recursive=True),
         traces_sample_rate=1,
         profile_session_sample_rate=1,
         profile_lifecycle="trace",

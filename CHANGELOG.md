@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25
+
+- Fix the newsletter form. Buttondown renamed `subscriber_type` to `type` and rejects unknown fields, so it refused
+  signups with a 422. Requests now name the API version they are written for.
+- Tell readers to confirm by email, and ask them to check the address when Buttondown calls it invalid.
+- Keep addresses typed into the form out of Sentry reports. Opening `/newsletter-signup/` directly returns 405 instead
+  of a server error.
+
 ## 2026-12-24
 
 - Correct the Prosecco pages: they gave the sugar in a whole liter (12 to 17 g) as the carbs in one glass. A 5 fl oz glass
