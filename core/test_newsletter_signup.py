@@ -3,6 +3,7 @@ import json
 import pytest
 import requests
 import structlog
+from django.template.loader import render_to_string
 from django.test import Client
 
 from core import views
@@ -106,3 +107,8 @@ def test_empty_address_never_reaches_buttondown(client, monkeypatch):
 
 def test_opening_the_signup_address_is_not_a_server_error():
     assert Client().get("/newsletter-signup/").status_code == 405
+
+
+def test_form_never_puts_the_address_in_the_page_url(rf):
+    html = render_to_string("components/newsletter.html", request=rf.get("/"))
+    assert '<form method="post" action="/newsletter-signup/"' in html

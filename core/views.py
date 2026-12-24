@@ -189,8 +189,11 @@ def bulk_create_products(request):
     return render(request, "pages/bulk_create_products.html")
 
 
-# Shown for new and existing addresses alike, so the form never reveals who is on the list.
-SIGNUP_ACCEPTED = "Thanks! If this address is not on the list yet, you will get an email to confirm it."
+# Shown for new, existing and unsubscribed addresses alike, so the form never reveals who is on the list.
+SIGNUP_ACCEPTED = (
+    "Thanks! Look for an email to confirm your address. "
+    "If none arrives, the address may already be on the list or may have unsubscribed before."
+)
 SIGNUP_REJECTED = "We could not add this address. Check it for typos and try again."
 SIGNUP_FAILED = "An error occurred. Please try again later."
 
