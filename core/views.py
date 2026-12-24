@@ -8,7 +8,7 @@ from django.db.models import Case, Count, IntegerField, Prefetch, Q, Value, When
 from django.db.models.functions import Lower
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 from django.views.generic import DetailView, ListView, TemplateView
 from django_q.tasks import async_task
 
@@ -189,40 +189,65 @@ def bulk_create_products(request):
     return render(request, "pages/bulk_create_products.html")
 
 
-@require_http_methods(["GET", "POST"])
+# Shown for new, existing and unsubscribed addresses alike, so the form never reveals who is on the list.
+SIGNUP_ACCEPTED = (
+    "Thanks! Look for an email to confirm your address. "
+    "If none arrives, the address may already be on the list or may have unsubscribed before."
+)
+SIGNUP_REJECTED = "We could not add this address. Check it for typos and try again."
+SIGNUP_FAILED = "An error occurred. Please try again later."
+
+
+@require_POST
 def newsletter_signup(request):
-    if request.method == "POST":
-        email = request.POST.get("email")
-        if email:
-            # Get the referrer URL from the request
-            referrer_url = request.META.get("HTTP_REFERER", "https://isitketo.org")
+    email = request.POST.get("email", "").strip()
+    if not email:
+        return JsonResponse({"success": False, "message": "Email is required."})
 
-            data = {
-                "email_address": str(email),
-                "referrer_url": referrer_url,
-                "subscriber_type": "unactivated",
-            }
+    try:
+        response = requests.post(
+            "https://api.buttondown.com/v1/subscribers",
+            headers={
+                "Authorization": f"Token {settings.BUTTONDOWN_API_TOKEN}",
+                # Field names depend on the version. Buttondown rejects unknown fields with a 422.
+                "X-API-Version": "2026-11-10",
+            },
+            json={
+                "email_address": email,
+                "referrer_url": request.META.get("HTTP_REFERER", "https://isitketo.org"),
+                "type": "unactivated",
+            },
+            timeout=10,
+        )
+    except requests.RequestException as e:
+        logger.error("Could not reach Buttondown", error_type=type(e).__name__)
+        return JsonResponse({"success": False, "message": SIGNUP_FAILED})
 
-            try:
-                response = requests.post(
-                    "https://api.buttondown.email/v1/subscribers",
-                    headers={"Authorization": f"Token {settings.BUTTONDOWN_API_TOKEN}"},
-                    json=data,
-                    timeout=10,
-                )
-                response.raise_for_status()
-                result = response.json()
-                if "id" in result:
-                    return JsonResponse({"success": True, "message": "Successfully subscribed!"})
-                else:
-                    logger.warning("Unexpected Buttondown API response", extra={"result": result})
-                    return JsonResponse({"success": False, "message": "Subscription failed. Please try again."})
-            except requests.RequestException as e:
-                logger.error("Error calling Buttondown API", exc_info=True, extra={"error": str(e)})
-                return JsonResponse({"success": False, "message": "An error occurred. Please try again later."})
-        else:
-            return JsonResponse({"success": False, "message": "Email is required."})
-    return render(request, "newsletter_signup.html")
+    if response.ok:
+        return JsonResponse({"success": True, "message": SIGNUP_ACCEPTED})
+
+    code, fields = _buttondown_error(response)
+    if code in ("email_already_exists", "subscriber_already_exists"):
+        return JsonResponse({"success": True, "message": SIGNUP_ACCEPTED})
+    if code == "email_invalid" or fields == ["email_address"]:
+        return JsonResponse({"success": False, "message": SIGNUP_REJECTED})
+
+    # Log which fields failed, never the address itself.
+    logger.error("Buttondown rejected a signup", status_code=response.status_code, code=code, fields=fields)
+    return JsonResponse({"success": False, "message": SIGNUP_FAILED})
+
+
+def _buttondown_error(response):
+    """Return the error code and the names of the rejected fields."""
+    try:
+        body = response.json()
+    except ValueError:
+        return "", []
+    if not isinstance(body, dict):
+        return "", []
+    detail = body.get("detail")
+    errors = [error for error in detail if isinstance(error, dict)] if isinstance(detail, list) else []
+    return body.get("code") or "", [str(error["loc"][-1]) for error in errors if error.get("loc")]
 
 
 class BlogView(ListView):

@@ -8,6 +8,11 @@
   National Cancer Institute says: studies in people have had mixed results.
 - Add portion sizes to the guava and horseradish pages, and current label figures, Pepsi Max and the 2023 aspartame
   reviews to the Pepsi Zero Sugar page.
+- Fix the newsletter form. Buttondown renamed `subscriber_type` to `type` and rejects unknown fields, so it refused
+  signups with a 422. Requests now name the API version they are written for.
+- Tell readers to confirm by email, and ask them to check the address when Buttondown calls it invalid.
+- Keep addresses typed into the form out of Sentry reports. Opening `/newsletter-signup/` directly returns 405 instead
+  of a server error.
 
 ## 2026-12-24
 

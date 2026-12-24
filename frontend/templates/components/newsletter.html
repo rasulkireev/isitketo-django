@@ -4,7 +4,8 @@
     class="relative"
   >
     <h2 class="mb-4 text-2xl font-bold text-gray-900">Subscribe to Our Newsletter</h2>
-    <form data-action="submit->newsletter#subscribe" class="relative">
+    {# Without method and action, submitting before the script loads would put the address in the page URL. #}
+    <form method="post" action="{% url 'newsletter_signup' %}" data-action="submit->newsletter#subscribe" class="relative">
       {% csrf_token %}
       <div>
         <label for="newsletter-email" class="block mb-2">Enter your email address</label>
