@@ -2,6 +2,7 @@ from importlib import import_module
 
 import pytest
 from django.apps import apps
+from django.core.management import call_command
 
 from core.models import Product
 from core.templatetags.markdown_extras import markdown
@@ -49,6 +50,23 @@ def test_correction_never_overwrites_a_later_edit():
     product.refresh_from_db()
     assert product.full_description == "Edited by a person."
     assert product.rating == 2
+
+
+@pytest.mark.django_db
+def test_importing_old_files_keeps_a_corrected_page(tmp_path, settings):
+    foods = tmp_path / "core" / "old_content" / "foods"
+    foods.mkdir(parents=True)
+    for name in ("Corn", "Rice"):
+        (foods / f"{name.lower()}.md").write_text(f"---\nname: {name}\nshort_answer: From the file.\n---\nOld text")
+    settings.BASE_DIR = tmp_path
+    make_product("corn", name="Corn")
+    migration.correct_answers(apps, None)
+
+    call_command("import_foods")
+    corn = Product.objects.get(slug="corn")
+    assert corn.full_description == migration.CORN
+    assert migration.BACKUP_KEY in corn.data
+    assert Product.objects.get(slug="rice").short_description == "From the file."
 
 
 def test_glass_and_bottle_sugar_match_the_limits_per_liter():

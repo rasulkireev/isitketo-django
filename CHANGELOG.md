@@ -7,6 +7,7 @@
 - Correct the Champagne pages: Champagne is not sugar-free, and Veuve Clicquot Brut can fit keto.
 - Correct the black bean, kidney bean and corn pages: they gave carbs for dry beans and dry field corn. The figures are
   now for cooked food. Correct the half-cup figure for canned black beans.
+- `import_foods` skips pages that a migration has corrected, so the old files cannot bring wrong figures back.
 
 ## 2026-12-23
 

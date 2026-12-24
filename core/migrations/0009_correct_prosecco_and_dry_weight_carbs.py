@@ -51,6 +51,8 @@ Look for Brut Nature, Extra Brut or Brut. **Extra Dry is sweeter than Brut**, an
 
 Prosecco DOC Rosé uses the same words, from Brut Nature to Extra Dry.
 
+The table is for fully sparkling Prosecco, called Spumante. Lightly sparkling Frizzante follows a different scale. On a Frizzante, "secco" or "dry" means at most 4 g of sugar per liter, or up to 9 g if the wine is acidic enough.
+
 ### How many carbs are in a glass of Prosecco?
 
 {TOTAL_CARBS}
@@ -59,7 +61,7 @@ Keto diets often limit carbs to {KETO_LIMIT}. One glass of Brut or Extra Dry can
 
 ### Does Prosecco have more sugar than Champagne?
 
-Not if the label has the same word. [Champagne](/champagne) uses the same scale, so a Brut of either kind has under 12 g of sugar per liter.
+Not as a rule. [Champagne](/champagne) uses the same scale, so a Brut of either kind has under 12 g of sugar per liter. Within that limit, either one can be the sweeter wine.
 
 {ALCOHOL_SAFETY}
 
@@ -87,7 +89,7 @@ CHAMPAGNE = f"""Most Champagne has some sugar. The word on the label tells you h
 
 {SUGAR_TABLE}
 
-We worked out the glass and bottle amounts from the limits per liter. On Champagne, Dry often appears as "Sec". The sweetest style, Doux, has more than 50 g per liter.
+We worked out the glass and bottle amounts from the limits per liter. On Champagne, Dry often appears as "Sec". The sweetest style, Doux, has more than 50 g per liter. That is more than 7.4 g per glass and 37.5 g per bottle.
 
 ### How many carbs are in a glass of Champagne?
 
@@ -177,7 +179,7 @@ CANNED_BLACK_BEANS = f"""USDA lists [canned black beans]({USDA.format(175188)}) 
 | 1/2 cup, 120 g | 11.6 g |
 | 1 cup, 240 g | 23.2 g |
 
-Keto diets often limit carbs to {KETO_LIMIT}. Figures are rounded and brands differ, so check the label on your can.
+Keto diets often limit carbs to {KETO_LIMIT}. Figures are rounded and brands differ, so check the label on your can. Half a cup of drained beans has more carbs, because the liquid no longer takes up part of the cup.
 
 [Black soy beans](/black-soy-beans) have far fewer carbs. For beans you cook yourself, see [black beans](/black-beans).
 
@@ -304,8 +306,8 @@ CORRECTIONS = {
             ),
         },
         "short_description": (
-            "Canned black beans do not fit most keto diets. Half a cup has about 12 g of net carbs, "
-            "and a cup has about 23 g."
+            "Canned black beans do not fit most keto diets. Half a cup, measured with the liquid, has about 12 g "
+            "of net carbs. Drained beans have more."
         ),
         "full_description": CANNED_BLACK_BEANS,
     },
