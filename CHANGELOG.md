@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24
+
+- Correct the Prosecco pages: they gave the sugar in a whole liter (12 to 17 g) as the carbs in one glass. A 5 fl oz glass
+  of Brut has under 1.8 g of sugar. Add a table of sugar per glass and per bottle for each sweetness level.
+- Correct the Champagne pages: Champagne is not sugar-free, and Veuve Clicquot Brut can fit keto.
+- Correct the black bean, kidney bean and corn pages: they gave carbs for dry beans and dry field corn. The figures are
+  now for cooked food. Correct the half-cup figure for canned black beans.
+- `import_foods` skips pages that a migration has corrected, so the old files cannot bring wrong figures back.
+
 ## 2026-12-23
 
 - Publish "How Much Fruit Can You Eat on Keto?", with the amount of 25 fruits that has about 5 g of net carbs, from USDA
