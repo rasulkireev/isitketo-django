@@ -36,13 +36,13 @@ Net carbs are total carbs minus fiber. Keto diets often limit carbs to {KETO_LIM
 
 ### Why does the paste have more carbs than the root?
 
-Most wasabi products are [made with horseradish](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7152468/) instead of real wasabi, and the paste often has added starch or sweeteners. For example, [House Foods wasabi]({LABEL.format("0077377655522")}) lists horseradish, sorbitol, cornstarch, canola oil, salt and dextrose before wasabi powder. Its label gives 3 g of total carbs per teaspoon (6 g). It does not say how much of that is sorbitol, a sugar alcohol.
+Most wasabi products are [made with horseradish](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7152468/) instead of real wasabi, and the paste can have added starch or sweeteners. For example, [House Foods wasabi]({LABEL.format("0077377655522")}) lists horseradish, sorbitol, cornstarch, canola oil, salt and dextrose before wasabi powder. Its label gives 3 g of total carbs per teaspoon (6 g). It does not say how much of that is sorbitol, a sugar alcohol.
 
-Brands differ, so check the serving size on the tube. Many labels use one teaspoon.
+Brands differ, so check the serving size on the tube.
 
 ### Is wasabi with sushi keto?
 
-The wasabi is a small part of the carbs. The rice adds far more. See our [sushi page](/sushi).
+Usually not, because of the rice. The wasabi is only a small part of the carbs. See our [sushi page](/sushi).
 
 ### Are wasabi peas keto?
 
@@ -65,7 +65,7 @@ Some brands add sugar, so check the ingredients. Cocktail sauce is usually horse
 
 Horseradish is also the main ingredient in many [wasabi](/wasabi) pastes, but those have more carbs per spoonful.
 
-*Correction, December 25, 2026: this page used to say that horseradish may help prevent cancer. Studies in people do not show that clearly, so we removed it.*
+*Correction, December 25, 2026: this page used to say that horseradish may help prevent cancer. Studies in people have had [mixed results]({NCI}), so we removed it.*
 """  # noqa: E501
 
 GUAVA = f"""Portion size decides whether guava fits:
@@ -77,7 +77,7 @@ GUAVA = f"""Portion size decides whether guava fits:
 | Fresh | 1 cup, 165 g | 14.7 g |
 | [Canned nectar]({USDA.format(167784)}) | 1 cup, 251 g | 38.3 g |
 
-Net carbs are total carbs minus fiber. USDA's guava weighs 55 g. If yours is larger, weigh it and count 8.9 g of net carbs per 100 g.
+Net carbs are total carbs minus fiber. USDA's guava weighs 55 g. If yours is larger, weigh the part you eat and count 8.9 g of net carbs per 100 g.
 
 Keto diets often limit carbs to {KETO_LIMIT}. One small guava can fit, but a cup can use up most of a 20 g limit.
 
@@ -87,9 +87,9 @@ For the same weight, berries have less. Per 100 g, [blackberries]({USDA.format(1
 
 ### What about guava juice, paste and dried guava?
 
-Guava nectar has too many carbs for most keto diets, as the table shows. Guava paste and dried guava pack more carbs into each bite than the fresh fruit, and many have added sugar. Check the label before you eat them.
+Guava nectar has too many carbs for most keto diets, as the table shows. Guava paste and dried guava pack more carbs into each bite than the fresh fruit, and some have added sugar. Check the label before you eat them.
 
-*Update, December 25, 2026: we added portion sizes and removed a claim that guava can help prevent heart disease.*
+*Update, December 25, 2026: we added portion sizes and removed a claim that the vitamin C in guava can help prevent heart disease.*
 """  # noqa: E501
 
 PEPSI_ZERO_SUGAR = f"""These figures come from US labels:
@@ -101,7 +101,7 @@ PEPSI_ZERO_SUGAR = f"""These figures come from US labels:
 | Calories | 0 | 0 |
 | Sodium | 40 mg | 65 mg |
 
-US labels can show [less than 0.5 g of carbs as 0 g](https://www.ecfr.gov/current/title-21/section-101.9), so there may be a trace. The can also lists 38 mg of caffeine per 12 fl oz.
+US labels can show [less than 0.5 g of carbs as 0 g](https://www.ecfr.gov/current/title-21/section-101.9), so each serving may have a trace. The can also lists 38 mg of caffeine per 12 fl oz.
 
 ### Is Pepsi Max keto too?
 
@@ -111,13 +111,13 @@ Yes. The label on a [French bottle of Pepsi Max]({LABEL.format("3502110009357")}
 
 Pepsi Zero Sugar is sweetened with [aspartame](/aspartame) and [acesulfame potassium](/acesulfame-potassium), also called Ace-K.
 
-In 2023, the World Health Organization published [two reviews of aspartame](https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released). One group called it "possibly carcinogenic to humans", based on limited evidence. The other kept the daily limit at 40 mg per kg of body weight. By its estimate, an adult who weighs 70 kg (154 lb) would need more than 9 to 14 cans of diet soda a day to go over that limit.
+In 2023, the World Health Organization published [two reviews of aspartame](https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released). One group called it "possibly carcinogenic to humans", based on limited evidence. The other kept the daily limit at 40 mg per kg of body weight. By its estimate, an adult who weighs 70 kg (154 lb) would need more than 9 to 14 cans of diet soda a day to go over that limit. That assumes 200 to 300 mg of aspartame per can and none from other foods.
 
-People with phenylketonuria (PKU) need to avoid it or count it, because aspartame contains phenylalanine. The can carries a warning.
+People with phenylketonuria (PKU) need to avoid or limit aspartame, because it contains phenylalanine. The can carries a warning.
 
 ### Alternatives
 
-[Diet Pepsi](/diet-pepsi) and [Coke Zero](/coke-zero) are similar. For a soda without aspartame, look at [Zevia](/zevia-soda), which uses [stevia](/stevia).
+[Diet Pepsi](/diet-pepsi) and [Coke Zero](/coke-zero) also fit keto. For a soda without aspartame, look at [Zevia](/zevia-soda), which uses [stevia](/stevia).
 
 *Update, December 25, 2026: we replaced an older figure of 0.2 g of net carbs with the current labels and added the 2023 reviews of aspartame.*
 """  # noqa: E501
@@ -181,7 +181,7 @@ CORRECTIONS = {
         },
         "short_description": (
             "Pepsi Zero Sugar fits keto. The US label lists 0 g of carbs and 0 g of sugar in a 12 fl oz can. "
-            "Pepsi Max also lists 0 g."
+            "A French Pepsi Max label also lists 0 g."
         ),
         "full_description": PEPSI_ZERO_SUGAR,
     },
@@ -208,8 +208,8 @@ OLD_CLAIM = (
     "[colon cancer](https://www.ncbi.nlm.nih.gov/pubmed/11117618)."
 )
 NEW_CLAIM = (
-    "Some compounds in these vegetables slowed cancer in rats and mice, but studies in people have had "
-    f"[mixed results]({NCI}), according to the US National Cancer Institute."
+    "Some compounds in these vegetables slowed the development of cancer in rats and mice, but studies in people have "
+    f"had [mixed results]({NCI}), according to a 2012 fact sheet from the US National Cancer Institute."
 )
 
 
