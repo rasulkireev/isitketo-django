@@ -76,6 +76,10 @@
       <p class="mb-8 prose prose-lg">
         Compare portions: <a href="{% url 'blog_post' 'how-much-fruit-can-you-eat-on-keto' %}">how much fruit can you eat on keto?</a>
       </p>
+    {% elif object.category|lower == "sweeteners" %}
+      <p class="mb-8 prose prose-lg">
+        Count them right: <a href="{% url 'blog_post' 'do-sugar-alcohols-count-as-carbs-on-keto' %}">do sugar alcohols count as carbs on keto?</a>
+      </p>
     {% endif %}
   </div>
 
