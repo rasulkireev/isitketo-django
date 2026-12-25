@@ -250,12 +250,12 @@ Sorbitol can have a laxative effect if you eat a lot of it. People with phenylke
 *Correction, December 25, 2026: this page used to say that the mints contain maltitol, that sorbitol spikes blood sugar and that aspartame is a sugar alcohol. The 2023 label lists sorbitol and aspartame. Recipes change, so check your bag.*
 """  # noqa: E501
 
-RUSSELL_STOVER = f"""These figures come from US labels:
+RUSSELL_STOVER = f"""These figures come from US labels. Both candies also have 1 g of fiber, which we subtract.
 
-| Two pieces | Carbs | Fiber | Sugar alcohols | Our count |
-|---|---|---|---|---|
-| [Assorted]({USDA.format(2676255)}) | 18 g | 1 g | 15 g | 9.5 g |
-| [Pecan Delight]({USDA.format(2676245)}) | 19 g | 1 g | 15 g | 10.5 g |
+| Two pieces | Carbs | Sugar alcohols | Our count |
+|---|---|---|---|
+| [Assorted]({USDA.format(2676255)}) | 18 g | 15 g | 9.5 g |
+| [Pecan Delight]({USDA.format(2676245)}) | 19 g | 15 g | 10.5 g |
 
 If you subtract all of the sugar alcohols, two pieces look like 2 to 3 g of net carbs. But the main sweetener is [maltitol](/maltitol), and the body uses part of it. It raises blood sugar [about half as much as table sugar]({LIVESEY}), so we subtract half. See {HOW_TO_COUNT}.
 
