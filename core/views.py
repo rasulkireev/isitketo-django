@@ -4,7 +4,7 @@ import requests
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
-from django.db.models import Case, Count, IntegerField, Prefetch, Q, Value, When
+from django.db.models import Count, Prefetch
 from django.db.models.functions import Lower
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
@@ -13,6 +13,7 @@ from django.views.generic import DetailView, ListView, TemplateView
 from django_q.tasks import async_task
 
 from core.models import BlogPost, Product, Tag
+from core.search import search_foods
 from core.tasks import schedule_products_creation
 from isitketo.utils import get_isitketo_logger
 
@@ -139,35 +140,12 @@ class ProductView(DetailView):
 
 
 def search_products(request):
-    query = request.GET.get("query", "")
-    if len(query) > 2:
-        logger.info("User Search Initiated", query=query)
-        products = (
-            Product.objects.annotate(
-                name_match=Case(
-                    When(name__icontains=query, then=Value(3)), default=Value(0), output_field=IntegerField()
-                ),
-                short_desc_match=Case(
-                    When(short_description__icontains=query, then=Value(2)),
-                    default=Value(0),
-                    output_field=IntegerField(),
-                ),
-                full_desc_match=Case(
-                    When(full_description__icontains=query, then=Value(1)),
-                    default=Value(0),
-                    output_field=IntegerField(),
-                ),
-            )
-            .filter(
-                Q(name__icontains=query) | Q(short_description__icontains=query) | Q(full_description__icontains=query)
-            )
-            .order_by("-name_match", "-short_desc_match", "-full_desc_match", "name")[:10]
-        )
-
-        data = list(products.values("name", "slug"))
-
-        return JsonResponse(data, safe=False)
-    return JsonResponse([], safe=False)
+    query = request.GET.get("query", "").strip()
+    foods = search_foods(Product.objects.all(), query)
+    if query:
+        match = foods[0]["match"] if foods else None
+        logger.info("User Search Initiated", query=query, results=len(foods), match=match)
+    return JsonResponse(foods, safe=False)
 
 
 @user_passes_test(lambda u: u.is_superuser)

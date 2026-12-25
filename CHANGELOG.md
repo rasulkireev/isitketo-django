@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-26
+
+- Fix the food search. The search button reloaded the page and lost what was typed, and pressing Enter before the results
+  arrived cleared the box. Both now open the food, or show the list when several foods match.
+- Put the food that was typed first: "eggs" used to open a branded Scotch egg. Singular and plural forms, small typos and
+  questions such as "is tamarind keto?" now find the right page.
+- Say so when there is no page for a food, and link to the categories.
+- Count searches in PostHog without sending what people typed.
+- Give the home page a heading, a title and a description that say what the site does.
+
 ## 2026-12-25
 
 - Publish "Do Sugar Alcohols Count as Carbs on Keto?", with how much to subtract for eight sugar alcohols and a count of
