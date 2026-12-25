@@ -132,7 +132,7 @@ US labels include allulose in total carbs, but companies may [leave it out of to
 
 ## What if the label does not list sugar alcohols?
 
-US companies [must list the grams]({CFR}) only when the package makes a claim about sugars or sugar alcohols, such as "sugar free". If you see one in the ingredients but no grams, count all of the carbs left after fiber.
+US companies [must list the grams]({CFR}) only when the package makes a claim about sugars or sugar alcohols, such as "sugar free". If you see one in the ingredients but no grams, count all of the carbs. On a US label, subtract the fiber first.
 
 The exception is a sweetener made of erythritol with only a little stevia or monk fruit extract, such as a [Truvia](/truvia) packet. Nearly all of its carbs are erythritol, so you can subtract them.
 
