@@ -2,6 +2,12 @@
 
 ## 2026-12-25
 
+- Correct the wasabi page: a tablespoon of wasabi paste has about 8 g of net carbs, not 2 g. The old figure was for 5 g,
+  which is less than a teaspoon.
+- Remove the claim that wasabi and horseradish may help prevent cancer. On 10 other vegetable pages, say what the
+  National Cancer Institute says: studies in people have had mixed results.
+- Add portion sizes to the guava and horseradish pages, and current label figures, Pepsi Max and the 2023 aspartame
+  reviews to the Pepsi Zero Sugar page.
 - Fix the newsletter form. Buttondown renamed `subscriber_type` to `type` and rejects unknown fields, so it refused
   signups with a 422. Requests now name the API version they are written for.
 - Tell readers to confirm by email, and ask them to check the address when Buttondown calls it invalid.
