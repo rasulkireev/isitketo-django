@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26
+
+- Make the short answer agree with the figures below it on 30 pages, mostly beans, lentils and sugar-free syrups. Google
+  shows the short answer, and three syrup pages said 0 to 1 g of carbs above labels with 3 to 14 g.
+- Correct the taro page: a cup of cooked taro has about 39 g of net carbs. The old 23.3 g was for raw taro.
+- Correct the lentils page, which gave a dry-lentil figure with the wrong fiber, and add cooked portions.
+- Name aspartame on the Diet Pepsi page and add the label's warning for people with PKU.
+- Correct New Amsterdam gin: plain gin has 0 g of carbs, not 16 g per ounce.
+
 ## 2026-12-25
 
 - Publish "Do Sugar Alcohols Count as Carbs on Keto?", with how much to subtract for eight sugar alcohols and a count of
