@@ -4,7 +4,7 @@
 
 - Publish "Do Sugar Alcohols Count as Carbs on Keto?", with how much to subtract for eight sugar alcohols and a count of
   1,134 US labels from USDA data. Sweetener pages link to it.
-- Correct the xylitol page: xylitol has 2.4 calories per gram and raises blood sugar a little, so it counts in part. Say the same on the isomalt and gum pages.
+- Correct the xylitol page: xylitol has 2.4 calories per gram and raises blood sugar a little, so it counts in part. Say the same on the isomalt, gum and aspartame pages.
 - Correct the sugar-free Jolly Rancher, Life Savers, Russell Stover and Werther's pages with label figures and one way to
   count sugar alcohols. The old pages contradicted each other about the same sweeteners.
 - Correct the maltitol, polyglycitol syrup and Truvia pages: maltitol raises blood sugar about half as much as sugar, and

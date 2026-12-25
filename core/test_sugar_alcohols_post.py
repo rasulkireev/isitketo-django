@@ -53,17 +53,18 @@ def test_correction_applies_and_reverses(slug):
 
 
 @pytest.mark.django_db
-def test_gum_keeps_its_other_text_and_reverses():
-    old = f"Before. [xylitol](/xylitol), {migration.GUM_OLD} After."
-    gum = Product.objects.create(slug="gum", name="Gum", rating=4, full_description=old, data={})
+@pytest.mark.parametrize("slug", migration.SENTENCES)
+def test_sentence_edit_keeps_the_other_text_and_reverses(slug):
+    old, new = migration.SENTENCES[slug]
+    food = Product.objects.create(slug=slug, name=slug, rating=4, full_description=f"Before. {old} After.", data={})
 
     migration.publish(apps, None)
-    gum.refresh_from_db()
-    assert gum.full_description == old.replace(migration.GUM_OLD, migration.GUM_NEW)
+    food.refresh_from_db()
+    assert food.full_description == f"Before. {new} After."
 
     migration.unpublish(apps, None)
-    gum.refresh_from_db()
-    assert (gum.full_description, gum.data) == (old, {})
+    food.refresh_from_db()
+    assert (food.full_description, food.data) == (f"Before. {old} After.", {})
 
 
 def test_counts_follow_the_stated_rule():

@@ -1,8 +1,10 @@
-"""Publish "Do Sugar Alcohols Count as Carbs on Keto?" and correct ten sweetener, candy and gum pages.
+"""Publish "Do Sugar Alcohols Count as Carbs on Keto?" and correct eleven sweetener, candy and gum pages.
 
 Sources, all read on 2026-12-25:
 - Calories per gram: 21 CFR 101.9(c)(1)(i)(F). When labels must list sugar alcohols: 21 CFR 101.9(c)(6)(iv).
 - Glycemic index: Livesey 2003 (PMID 19087388), glucose = 100.
+- EU labels: Regulation 1169/2011, Annex I. Carbohydrate is what people metabolise, includes polyols, and is listed apart
+  from fibre.
 - "Subtract half": UCSF Diabetes Teaching Center, archived copy of January 2025 (the old address now redirects). Its list of sugar alcohols does not include erythritol.
 - Erythritol in urine: Hiele 1993 (PMID 8457525), 6 people. Absorption of maltitol, sorbitol and isomalt: Langkilde 1994
   (PMID 7859694), 9 people. Energy value of maltitol: Beaugerie 1990 (PMID 2379777), 6 people.
@@ -27,6 +29,7 @@ USDA = "https://fdc.nal.usda.gov/food-details/{}/nutrients"
 CFR = "https://www.ecfr.gov/current/title-21/section-101.9"
 LIVESEY = "https://pubmed.ncbi.nlm.nih.gov/19087388/"
 LANGKILDE = "https://pubmed.ncbi.nlm.nih.gov/7859694/"
+EU_LABELS = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02011R1169-20180101"
 BEAUGERIE = "https://pubmed.ncbi.nlm.nih.gov/2379777/"
 UCSF = (
     "https://web.archive.org/web/20250115044354/https://dtc.ucsf.edu/living-with-diabetes/diet-and-nutrition/understanding-carbohydrates/"
@@ -85,6 +88,8 @@ CONTENT = f"""Yes, most sugar alcohols count in part. Erythritol is the exceptio
 2. Subtract the fiber.
 3. Find the sugar alcohol in the ingredient list. Most names end in "-itol". Isomalt and hydrogenated starch hydrolysate are the exceptions.
 4. If erythritol is the only one, subtract all of the sugar alcohol grams. If there is any other, or a mix, subtract half.
+
+These steps are for US labels. In the EU and UK, the carbohydrate figure [already leaves out fiber]({EU_LABELS}), so skip step 2. It still includes sugar alcohols, which are listed as "polyols".
 
 "Subtract half" is what the [UCSF Diabetes Teaching Center]({UCSF}) told people who count carbs (archived page, January 2025). That page did not mention erythritol. We treat erythritol differently because in a [small study](https://pubmed.ncbi.nlm.nih.gov/8457525/), six people passed nearly all of it in their urine without using it for energy.
 
@@ -448,34 +453,41 @@ CORRECTIONS = {
 }
 
 
-# The gum page keeps its other text, so only this claim is replaced.
-GUM_OLD = "a keto-friendly sugar alcohol that does not count against your daily carb limit."
-GUM_NEW = (
-    f"a sugar alcohol. Count half of it as carbs, which is about 0.5 to 1 g per piece ({HOW_TO_COUNT}; "
-    "corrected December 25, 2026)."
-)
+# These pages keep their other text, so only one claim is replaced: (old text, new text).
+SENTENCES = {
+    "gum": (
+        "a keto-friendly sugar alcohol that does not count against your daily carb limit.",
+        f"a sugar alcohol. Count half of it as carbs, which is about 0.5 to 1 g per piece ({HOW_TO_COUNT}; "
+        "corrected December 25, 2026).",
+    ),
+    "aspartame": (
+        "They're sugar alcohols, which humans can't digest, so you get the sweetness without the carbs.",
+        f"They're sugar alcohols. You can subtract all of the erythritol from the carbs, but only half of the xylitol "
+        f"({HOW_TO_COUNT}; corrected December 25, 2026).",
+    ),
+}
 
 
-def correct_gum(product_model):
-    gum = product_model.objects.filter(slug="gum").first()
-    if gum is None:
-        return
-    if GUM_OLD not in gum.full_description:
-        print("\n  Skipped gum: the sentence about xylitol is not on the page.")
-        return
-    new = {
-        "expect": {"full_description": gum.full_description},
-        "full_description": gum.full_description.replace(GUM_OLD, GUM_NEW),
-    }
-    apply_corrections(product_model, {"gum": new}, BACKUP_KEY)
+def correct_sentences(product_model):
+    for slug, (old, new) in SENTENCES.items():
+        product = product_model.objects.filter(slug=slug).first()
+        if product is None:
+            continue
+        body = product.full_description
+        if old not in body:
+            print(f"\n  Skipped {slug}: the sentence is not on the page.")
+            continue
+        correction = {"expect": {"full_description": body}, "full_description": body.replace(old, new)}
+        apply_corrections(product_model, {slug: correction}, BACKUP_KEY)
 
 
-def restore_gum(product_model):
-    gum = product_model.objects.filter(slug="gum").first()
-    backup = ((gum and gum.data) or {}).get(BACKUP_KEY)
-    if backup:
-        new = {"full_description": backup["full_description"].replace(GUM_OLD, GUM_NEW)}
-        restore_corrections(product_model, {"gum": new}, BACKUP_KEY)
+def restore_sentences(product_model):
+    for slug, (old, new) in SENTENCES.items():
+        product = product_model.objects.filter(slug=slug).first()
+        backup = ((product and product.data) or {}).get(BACKUP_KEY)
+        if backup:
+            correction = {"full_description": backup["full_description"].replace(old, new)}
+            restore_corrections(product_model, {slug: correction}, BACKUP_KEY)
 
 
 def publish(apps, schema_editor):
@@ -485,12 +497,12 @@ def publish(apps, schema_editor):
     else:
         posts.create(slug=SLUG, **POST)
     apply_corrections(apps.get_model("core", "Product"), CORRECTIONS, BACKUP_KEY)
-    correct_gum(apps.get_model("core", "Product"))
+    correct_sentences(apps.get_model("core", "Product"))
 
 
 def unpublish(apps, schema_editor):
     restore_corrections(apps.get_model("core", "Product"), CORRECTIONS, BACKUP_KEY)
-    restore_gum(apps.get_model("core", "Product"))
+    restore_sentences(apps.get_model("core", "Product"))
     # Filtering on the full text keeps a post that was edited after it was published.
     apps.get_model("core", "BlogPost").objects.filter(slug=SLUG, **POST).delete()
 
