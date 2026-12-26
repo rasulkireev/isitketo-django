@@ -55,7 +55,7 @@ def _rank(typed, name):
         kind = 1
     elif all(complete[:-1]) and any(word.startswith(last) for word in found):
         kind = 2  # The last word may still be half typed.
-    elif len(typed) == 1 and len(last) >= 5 and any(word.endswith(wanted[0]) for word in stems):
+    elif len(typed) == 1 and len(wanted[0]) >= 5 and any(word.endswith(wanted[0]) for word in stems):
         kind = 3  # "pasta" in "NuPasta".
     else:
         return None

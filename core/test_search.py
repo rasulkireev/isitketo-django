@@ -36,6 +36,8 @@ FOODS = [
     "Acorn Squash",
     "Sushi",
     "Sugar",
+    "Apples",
+    "Maple Syrup",
     "Gum by Super Bubble",
     "Collagen Peptides by Live Conscious",
 ]
@@ -111,6 +113,7 @@ def test_short_names_come_before_brands_and_other_foods(search):
         ("kidny beans", "Kidney Beans", "spelling"),
         ("acorn suash", "Acorn Squash", "spelling"),
         ("suger", "Sugar", "spelling"),
+        ("aples", "Apples", "spelling"),
     ],
 )
 def test_half_typed_and_misspelled_words(search, query, first, match):
