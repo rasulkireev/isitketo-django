@@ -42,7 +42,7 @@ class Command(BaseCommand):
 
                 # Migrations that correct a page keep its old values in ``data`` under "before_<number>_correction".
                 # The files here still have the old text, so importing them would undo the correction.
-                existing = Product.objects.filter(name=data["name"]).first()
+                existing = Product.objects.filter(slug=slugify(data["name"])).first()
                 if existing and any(key.startswith("before_") for key in existing.data or {}):
                     self.stdout.write(self.style.WARNING(f'Skipped corrected page {data["name"]}'))
                     continue

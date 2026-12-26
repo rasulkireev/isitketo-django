@@ -2,6 +2,16 @@
 
 ## 2026-12-27
 
+- Add portions with USDA figures to the pomelo, fava bean, carrot and baby carrot pages. The baby carrot page gave 8 g of
+  net carbs per cup, but that figure is for 100 g and includes the fiber.
+- Warn on the grapefruit, pomelo and tangelo pages that these fruits can affect some medicines, and on the fava bean page
+  that people with G6PD deficiency must not eat fava beans.
+- Make the short answer agree with the figures below it on seven more pages: cooked broccoli, four red or dry wines and two
+  rums.
+- `import_foods` finds corrected pages by address, so it also skips a page whose name was fixed.
+- Rebuild the beans table with boiled figures for 12 kinds. The old table did not say if its figures were cooked or canned.
+- Add the light, olive oil and avocado oil versions to the Hellmann's page and fix the spelling of the brand.
+- Remove a claim that carrots reduce the risk of cancer. The study behind it tested cells in a lab.
 - Remove the suggestion that moderate drinking may be good for your health from 60 drink pages, such as gin, vodka,
   whiskey and red wine. They now say that no research has proven it, with links to the American Heart Association and the
   CDC.
