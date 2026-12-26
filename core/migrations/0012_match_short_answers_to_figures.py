@@ -279,13 +279,23 @@ NOTE = (
 )
 # Text to replace in the bodies: a leftover from the text generator, and sentences that contradict the same page.
 BODY_EDITS = {
-    "cannellini-beans-by-bushs-best": ("(Word count: 249)", ""),
-    "low-carb-sugar-free-syrup-by-sunny-acres": ("7-14g net carbs", "3.5-7g of carbs"),
-    "lentils-by-great-value": (
-        "exceeds the typical daily carb limit for keto (20-50g)",
-        "uses most of a 20g daily limit",
-    ),
-    "lentils-by-kroger": ("exceeds many people's entire daily allowance", "uses most of a 20g daily limit"),
+    "cannellini-beans-by-bushs-best": [("(Word count: 249)", "")],
+    "low-carb-sugar-free-syrup-by-sunny-acres": [
+        ("7-14g net carbs", "3.5-7g of carbs"),
+        ("A single 1/4 cup serving consumes", "If all 14g count, a single 1/4 cup serving uses"),
+    ],
+    "sugar-free-low-calorie-syrup-by-golden-griddle": [
+        ("At 8g net carbs per serving, it consumes", "If all 8g count, one serving uses"),
+    ],
+    "peanut-butter-by-keto-kookie": [
+        ("these cookies contain **13g net carbs**", "these cookies contain **up to 13g net carbs**"),
+        ("The 13g net carbs represent", "If none of the carbs are sugar alcohols, the 13g represent"),
+        ("(6.5g net carbs)", "(up to 6.5g net carbs)"),
+    ],
+    "lentils-by-great-value": [
+        ("exceeds the typical daily carb limit for keto (20-50g)", "uses most of a 20g daily limit"),
+    ],
+    "lentils-by-kroger": [("exceeds many people's entire daily allowance", "uses most of a 20g daily limit")],
 }
 
 
@@ -299,8 +309,8 @@ def short_answers():
 
 
 def corrected_body(slug, body):
-    if slug in BODY_EDITS:
-        body = body.replace(*BODY_EDITS[slug])
+    for old, new in BODY_EDITS.get(slug, []):
+        body = body.replace(old, new)
     return body.rstrip() + NOTE
 
 
