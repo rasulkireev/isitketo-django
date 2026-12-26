@@ -85,7 +85,8 @@ def test_rewritten_pages_apply_and_reverse(slug):
 @pytest.mark.parametrize("slug", migration.short_answers())
 def test_short_answers_apply_and_reverse(slug):
     updated_at, expected, rating = migration.short_answers()[slug]
-    body = "Figures. (Word count: 249)" if slug == "cannellini-beans-by-bushs-best" else "Figures."
+    old, new = migration.BODY_EDITS.get(slug, ("", ""))
+    body = f"Figures. {old}".strip()
     product = make_product(slug, updated_at, short_description="Wrong", full_description=body, rating=2)
     before = state(product)
 
@@ -93,7 +94,7 @@ def test_short_answers_apply_and_reverse(slug):
     short, full, new_rating, _ = state(product)
     assert short == expected
     assert len(short) <= 160
-    assert full == "Figures." + migration.NOTE
+    assert full == f"Figures. {new}".strip() + migration.NOTE
     assert new_rating == (rating or 2)
 
     migration.restore_answers(apps, None)

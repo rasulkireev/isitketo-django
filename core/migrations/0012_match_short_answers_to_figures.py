@@ -8,7 +8,7 @@ Sources for the rewritten pages, all read on 2026-12-26:
 - USDA FoodData Central, SR Legacy: 168486 (taro, cooked), 169308 (taro, raw), 168865 (taro chips), 168488 (taro leaves,
   steamed), 170058 (turnips, boiled), 169276 (radishes, raw), 172421 (lentils, boiled), 172420 (lentils, raw),
   174815 (gin, rum, vodka and whiskey, 80 proof), 171869 (tonic water), 173681 (Alaska pollock, cooked). Net carbs are carbs minus fiber.
-- Raw taro: PMID 36091877 and the North Carolina State plant database. Alcohol and fat burning: PMID 10539756.
+- Raw taro: PMID 36091877 and the North Carolina State plant database. Alcohol: PMID 10539756 and diabetes.org.
 - Diet Pepsi: label photos of a US 12 fl oz can on Open Food Facts, 01280504.
 """
 
@@ -86,7 +86,7 @@ US labels can show [less than 0.5 g of carbs as 0 g](https://www.ecfr.gov/curren
 
 Two: [aspartame](/aspartame) and [acesulfame potassium](/acesulfame-potassium), also called Ace-K. [Pepsi Zero Sugar](/pepsi-zero-sugar) uses the same two. That page explains what the World Health Organization said about aspartame in 2023.
 
-**If you have phenylketonuria (PKU):** the can warns that Diet Pepsi contains phenylalanine, which comes from aspartame. People with PKU [need to avoid it](https://medlineplus.gov/ency/article/001166.htm).
+**If you have phenylketonuria (PKU):** the can warns that Diet Pepsi contains phenylalanine, which comes from aspartame. People with PKU have to limit phenylalanine and [should avoid products with aspartame](https://medlineplus.gov/ency/article/001166.htm).
 
 Recipes can change and can differ between countries, so check your can.
 
@@ -108,6 +108,8 @@ Flavored gins and canned gin drinks can have added sugar. Our figures are for pl
 ### What does alcohol do on keto?
 
 It can slow fat burning for a few hours, even when the drink has no carbs. In a [study of eight healthy men](https://pubmed.ncbi.nlm.nih.gov/10539756/), 24 g of alcohol, a little less than two US standard drinks, cut fat burning by 73%.
+
+**If you take insulin or a sulfonylurea for diabetes:** alcohol can cause [low blood sugar](https://diabetes.org/health-wellness/alcohol-and-diabetes), most of all without food. Ask your care team before you drink.
 
 *Correction, December 26, 2026: this page used to say that New Amsterdam gin has 16 g of carbs per ounce. The 64 calories in that figure come from alcohol, not carbs. We changed the rating from 1 to 4, the same as our other gin pages.*
 """  # noqa: E501
@@ -224,14 +226,14 @@ OTHER_ANSWERS = {
     ),
     "sugar-free-low-calorie-syrup-by-golden-griddle": (
         "2025-06-09T12:31:04.016910+00:00",
-        "This syrup is hard to fit into keto. A quarter cup has 8 g of carbs, not 0 to 1 g. "
-        "If you use it, have a tablespoon or two and count the carbs.",
+        "A quarter cup of this syrup has 8 g of total carbs. Our figures do not show how much is sugar alcohol, "
+        "so check the label before you count net carbs.",
         None,
     ),
     "low-carb-sugar-free-syrup-by-sunny-acres": (
         "2025-06-09T12:31:04.977963+00:00",
-        "This syrup does not fit most keto diets. A quarter cup has 14 g of carbs, not 0 to 1 g. "
-        "That is most of a 20 g daily limit.",
+        "A quarter cup of this syrup has 14 g of total carbs. Our figures do not show how much is sugar alcohol, "
+        "so check the label before you count net carbs.",
         None,
     ),
     "sugar-free-low-calorie-syrup-by-carys": (
@@ -241,8 +243,8 @@ OTHER_ANSWERS = {
     ),
     "peanut-butter-by-keto-kookie": (
         "2025-06-23T15:26:29.264277+00:00",
-        "Keto Kookie Peanut Butter cookies are hard to fit into keto. "
-        "Two cookies (50 g) have about 13 g of net carbs, and one has about 6.5 g.",
+        "Two Keto Kookie Peanut Butter cookies (50 g) have 16 g of carbs and 3 g of fiber. "
+        "Check the label for sugar alcohols, which can lower the net carbs.",
         None,
     ),
     "alaska-pollock-by-pure-catch": (
@@ -275,8 +277,16 @@ NOTE = (
     "\n\n*Correction, December 26, 2026: the short answer at the top of this page did not match the figures here. "
     "Now it does.*\n"
 )
-# Left over from the text generator.
-ARTIFACT = "(Word count: 249)"
+# Text to replace in the bodies: a leftover from the text generator, and sentences that contradict the same page.
+BODY_EDITS = {
+    "cannellini-beans-by-bushs-best": ("(Word count: 249)", ""),
+    "low-carb-sugar-free-syrup-by-sunny-acres": ("7-14g net carbs", "3.5-7g of carbs"),
+    "lentils-by-great-value": (
+        "exceeds the typical daily carb limit for keto (20-50g)",
+        "uses most of a 20g daily limit",
+    ),
+    "lentils-by-kroger": ("exceeds many people's entire daily allowance", "uses most of a 20g daily limit"),
+}
 
 
 def short_answers():
@@ -288,12 +298,14 @@ def short_answers():
     return answers
 
 
-def corrected_body(body):
-    return body.replace(ARTIFACT, "").rstrip() + NOTE
+def corrected_body(slug, body):
+    if slug in BODY_EDITS:
+        body = body.replace(*BODY_EDITS[slug])
+    return body.rstrip() + NOTE
 
 
-def new_values(body, short, rating):
-    values = {"short_description": short, "full_description": corrected_body(body)}
+def new_values(slug, body, short, rating):
+    values = {"short_description": short, "full_description": corrected_body(slug, body)}
     return values if rating is None else {**values, "rating": rating}
 
 
@@ -304,7 +316,8 @@ def correct_answers(apps, schema_editor):
         product = product_model.objects.filter(slug=slug).first()
         if product is None:
             continue
-        correction = {"expect": {"updated_at": at(updated_at)}, **new_values(product.full_description, short, rating)}
+        values = new_values(slug, product.full_description, short, rating)
+        correction = {"expect": {"updated_at": at(updated_at)}, **values}
         apply_corrections(product_model, {slug: correction}, BACKUP_KEY)
 
 
@@ -315,7 +328,7 @@ def restore_answers(apps, schema_editor):
         product = product_model.objects.filter(slug=slug).first()
         backup = ((product and product.data) or {}).get(BACKUP_KEY)
         if backup:
-            values = new_values(backup["full_description"], short, rating)
+            values = new_values(slug, backup["full_description"], short, rating)
             restore_corrections(product_model, {slug: values}, BACKUP_KEY)
 
 
