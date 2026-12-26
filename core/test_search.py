@@ -5,7 +5,7 @@ from django.urls import reverse
 
 from core import views
 from core.models import Product
-from core.search import clean_query, words
+from core.search import clean_query, stem, words
 from core.test_fruit_post import render_block
 
 FOODS = [
@@ -29,6 +29,14 @@ FOODS = [
     "NuPasta",
     "Quest Protein Cookie",
     "Scallions",
+    "French Fries",
+    "Lily's Chocolate",
+    "Polyglycitol syrup",
+    "Kidney Beans",
+    "Acorn Squash",
+    "Sushi",
+    "Sugar",
+    "Gum by Super Bubble",
     "Collagen Peptides by Live Conscious",
 ]
 
@@ -96,6 +104,13 @@ def test_short_names_come_before_brands_and_other_foods(search):
         ("cucumeber", "Cucumbers", "spelling"),
         ("strawbery", "Strawberries", "spelling"),
         ("pomalo", "Pomelos", "spelling"),
+        ("poly", "Polyglycitol syrup", "name"),
+        ("french fry", "French Fries", "exact"),
+        ("fry", "French Fries", "name"),
+        ("lily chocolate", "Lily's Chocolate", "exact"),
+        ("kidny beans", "Kidney Beans", "spelling"),
+        ("acorn suash", "Acorn Squash", "spelling"),
+        ("suger", "Sugar", "spelling"),
     ],
 )
 def test_half_typed_and_misspelled_words(search, query, first, match):
@@ -143,8 +158,8 @@ def test_questions_are_reduced_to_the_food(query, cleaned):
 
 
 def test_plural_forms_match_singular_forms():
-    for one, many in [("berry", "berries"), ("peach", "peaches"), ("radish", "radishes"), ("glass", "glasses"), ("cookie", "cookies"), ("pie", "pies")]:
-        assert words(one) == words(many)
+    for one, many in [("berry", "berries"), ("peach", "peaches"), ("radish", "radishes"), ("glass", "glasses"), ("cookie", "cookies"), ("pie", "pies"), ("fry", "fries"), ("lily", "lilys")]:
+        assert stem(one) == stem(many)
     assert words("Reese's") == words("reeses")
 
 

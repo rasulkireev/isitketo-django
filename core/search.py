@@ -19,51 +19,55 @@ def clean_query(query):
     return question[1] if question else query
 
 
-def _stem(word):
-    """Drop plural endings. "berry", "berries" and the half-typed "berri" all become "berri"."""
-    if len(word) <= 3 or word.endswith(("ss", "us")):  # "hummus" is not a plural.
-        return word
-    if len(word) > 4 and word.endswith(("ies", "ie")):  # Not "pies".
-        return word.removesuffix("s")[:-1]
+def words(text):
+    """Split into plain words, so "Jalapeños" and "jalapenos" are the same."""
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", text))
+
+
+def stem(word):
+    """Give singular and plural forms the same ending: "berry" and "berries", "cookie" and "cookies"."""
+    if len(word) > 4 and word.endswith("ies"):  # Not "pies".
+        return word[:-2]
     if word.endswith(("oes", "ches", "shes", "xes", "sses")):
         return word[:-2]
-    if re.search(r"[^aeiou]y$", word):
-        return word[:-1] + "i"
-    return word.removesuffix("s")
-
-
-def words(text):
-    """Split into plain word stems, so "Jalapeños" and "jalapeno" are the same."""
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
-    return [_stem(word) for word in re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", text))]
+    if len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us")):  # "hummus" is not a plural.
+        word = word[:-1]
+    if len(word) > 4 and word.endswith("ie"):
+        return word[:-1]
+    return re.sub(r"(?<=[^aeiou])y$", "i", word)
 
 
 def _without_brand(name):
     return re.split(r"\s+by\s+", name, flags=re.I)[0]
 
 
-def _rank(wanted, name):
+def _rank(typed, name):
     """Return a sort key, lowest first, or None if the name does not match."""
     found = words(name)
-    if found == wanted:
+    stems = [stem(word) for word in found]
+    wanted = [stem(word) for word in typed]
+    complete = [word in stems for word in wanted]
+    last = typed[-1]
+    if stems == wanted:
         kind = 0
-    elif all(word in found for word in wanted):
+    elif all(complete):
         kind = 1
-    elif all(word in found for word in wanted[:-1]) and any(word.startswith(wanted[-1]) for word in found):
+    elif all(complete[:-1]) and any(word.startswith(last) for word in found):
         kind = 2  # The last word may still be half typed.
-    elif len(wanted) == 1 and len(wanted[0]) >= 5 and any(word.endswith(wanted[0]) for word in found):
+    elif len(typed) == 1 and len(last) >= 5 and any(word.endswith(wanted[0]) for word in stems):
         kind = 3  # "pasta" in "NuPasta".
     else:
         return None
     # For "cheese", "Cheddar Cheese" is a better answer than a longer name or a brand that contains the word.
-    food = words(_without_brand(name))
+    food = [stem(word) for word in words(_without_brand(name))]
     return kind, not all(word in food for word in wanted), " by " in name.lower(), len(found)
 
 
-def _match_names(wanted, query, products):
+def _match_names(typed, query, products):
     ranked = []
     for product in products:
-        rank = _rank(wanted, product["name"])
+        rank = _rank(typed, product["name"])
         if rank:
             name = product["name"].lower()
             # "Egg" and "Eggs" are separate pages. Put the one that was typed first.
@@ -72,25 +76,24 @@ def _match_names(wanted, query, products):
     return [{**product, "match": "name" if rank[0] else "exact"} for rank, _, _, product in ranked[:LIMIT]]
 
 
-def _similar(word, known):
-    """Return the closest known word, or None. A loose match must have the same length and the same start."""
-    for close in difflib.get_close_matches(word, known, n=5, cutoff=0.8):
-        if difflib.SequenceMatcher(None, close, word).ratio() >= 0.85:
-            return close
-        if len(close) == len(word) and close[:2] == word[:2]:
-            return close
-    return None
+def _closest(word, known, foods):
+    """Return a very similar known word, or the word itself. A loose match needs the same length and start."""
+    options = []
+    for form in {word, stem(word)}:
+        for close in difflib.get_close_matches(form, known, n=10, cutoff=0.8):
+            ratio = difflib.SequenceMatcher(None, close, form).ratio()
+            if ratio >= 0.85 or (len(close) == len(form) and close[:2] == form[:2]):
+                options.append((ratio, close in foods, close))  # "suger" is "Sugar" before "Super Bubble".
+    return max(options)[2] if options else word
 
 
-def _fix_typos(wanted, products):
-    """Replace unknown words with a very similar word from a food name. Short words and brands are left alone."""
+def _fix_typos(typed, products):
+    """Replace unknown words with similar words from food names. Short words and brands are left alone."""
     names = [words(_without_brand(product["name"])) for product in products]
-    known = {word for name in names for word in name}
-    foods = {name[0] for name in names if len(name) == 1}  # Try these first: "suger" is "Sugar", not "Super Bubble".
-    return [
-        word if word in known or len(word) < 5 else _similar(word, foods) or _similar(word, known) or word
-        for word in wanted
-    ]
+    stems = {stem(word) for name in names for word in name}
+    known = stems | {word for name in names for word in name}
+    foods = {form for name in names if len(name) == 1 for form in (name[0], stem(name[0]))}
+    return [word if len(word) < 5 or stem(word) in stems else _closest(word, known, foods) for word in typed]
 
 
 def search_foods(queryset, query):
@@ -100,16 +103,16 @@ def search_foods(queryset, query):
     contains a similar word, and "text" when no name matches and only the page text mentions the phrase.
     """
     query = clean_query(query)
-    wanted = words(query)
-    if len(query) < MIN_LENGTH or not wanted:
+    typed = words(query)
+    if len(query) < MIN_LENGTH or not typed:
         return []
     products = list(queryset.values("name", "slug"))
-    foods = _match_names(wanted, query, products)
+    foods = _match_names(typed, query, products)
     if foods:
         return foods
 
-    fixed = _fix_typos(wanted, products)
-    if fixed != wanted:
+    fixed = _fix_typos(typed, products)
+    if fixed != typed:
         foods = _match_names(fixed, query, products)
         if foods:
             return [{**food, "match": "spelling"} for food in foods]
