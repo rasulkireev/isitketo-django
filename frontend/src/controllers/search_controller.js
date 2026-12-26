@@ -4,7 +4,7 @@ const TYPING_PAUSE = 300; // ms
 const SETTLED = 1500; // ms without typing before a search with no results is counted
 
 export default class extends Controller {
-  static targets = [ "input", "results" ];
+  static targets = [ "input", "results", "status" ];
   static values = {
     url: String,
     categoriesUrl: String,
@@ -16,38 +16,44 @@ export default class extends Controller {
     this.styleResults();
     this.hideResults();
     this.onClickOutside = event => {
-      if (!this.element.contains(event.target)) this.hideResults();
+      if (!this.element.contains(event.target)) this.dismiss();
     };
     this.onKeyDown = event => {
-      if (event.key === 'Escape') this.hideResults();
+      if (event.key === 'Escape') this.dismiss();
     };
     document.addEventListener('click', this.onClickOutside);
     document.addEventListener('keydown', this.onKeyDown);
   }
 
   disconnect() {
-    clearTimeout(this.typingTimer);
-    clearTimeout(this.settledTimer);
+    this.cancel();
     document.removeEventListener('click', this.onClickOutside);
     document.removeEventListener('keydown', this.onKeyDown);
   }
 
-  // Runs while the visitor types.
-  search() {
+  // Forgets any search that is still waiting or running.
+  cancel() {
     clearTimeout(this.typingTimer);
     clearTimeout(this.settledTimer);
+    this.requestId += 1;
+  }
+
+  dismiss() {
+    this.cancel();
+    this.hideResults();
+  }
+
+  // Runs while the visitor types.
+  search() {
+    this.cancel();
     this.typingTimer = setTimeout(() => this.update(), TYPING_PAUSE);
   }
 
-  // Runs on Enter and on the search button. Opens the page only when the food is clear, otherwise shows the list.
+  // Runs on Enter and on the search button. Opens the page only for an exact match, otherwise shows the list.
   async submit(event) {
     event.preventDefault();
-    clearTimeout(this.typingTimer);
     const foods = await this.update();
-    if (!foods || foods.length === 0) return;
-
-    const onlyMatch = foods.length === 1 && foods[0].match === 'name';
-    if (foods[0].match === 'exact' || onlyMatch) {
+    if (foods && foods.length > 0 && foods[0].match === 'exact') {
       this.captureOpen(foods[0], 0, 'submit');
       window.location.href = this.pageUrl(foods[0]);
     }
@@ -55,8 +61,8 @@ export default class extends Controller {
 
   // Returns the foods, or null if there was nothing to show or a newer search replaced this one.
   async update() {
-    clearTimeout(this.settledTimer);
-    const id = ++this.requestId;
+    this.cancel();
+    const id = this.requestId;
     const query = this.inputTarget.value.trim();
     if (query.length < 3) {
       this.hideResults();
@@ -76,7 +82,7 @@ export default class extends Controller {
     if (id !== this.requestId) return null;
 
     this.showFoods(query, foods);
-    this.countSearch(foods);
+    this.countSearch(query, foods);
     return foods;
   }
 
@@ -100,22 +106,31 @@ export default class extends Controller {
     });
 
     if (foods[0].match === 'text') {
-      this.resultsTarget.replaceChildren(this.note(`We have no page for “${query}”. These pages mention it:`), list);
+      const note = this.note(`We have no page for “${query}”. These pages mention it:`);
+      this.resultsTarget.replaceChildren(note, list, this.categoriesNote());
+    } else if (foods[0].match === 'spelling') {
+      this.resultsTarget.replaceChildren(this.note('Did you mean:'), list);
     } else {
       this.resultsTarget.replaceChildren(list);
     }
     this.resultsTarget.style.display = 'block';
+    this.statusTarget.textContent = foods.length === 1 ? '1 food found' : `${foods.length} foods found`;
   }
 
   showMessage(text) {
-    const note = this.note(`${text} `);
+    this.resultsTarget.replaceChildren(this.note(text), this.categoriesNote());
+    this.resultsTarget.style.display = 'block';
+    this.statusTarget.textContent = text;
+  }
+
+  categoriesNote() {
+    const note = this.note('');
     const link = document.createElement('a');
     link.href = this.categoriesUrlValue;
     link.className = 'text-blue-600 underline';
     link.textContent = 'Browse by category';
     note.append(link);
-    this.resultsTarget.replaceChildren(note);
-    this.resultsTarget.style.display = 'block';
+    return note;
   }
 
   note(text) {
@@ -131,16 +146,19 @@ export default class extends Controller {
 
   hideResults() {
     this.resultsTarget.style.display = 'none';
+    this.statusTarget.textContent = '';
   }
 
   // What people type is never sent to analytics, only which food page they opened or that nothing was found.
-  countSearch(foods) {
+  countSearch(query, foods) {
     if (!this.counted) {
       this.counted = true;
       this.capture('food_search_used', {});
     }
-    if (foods.length === 0 || foods[0].match === 'text') {
+    const missed = foods.length === 0 || foods[0].match === 'text';
+    if (missed && query !== this.lastMissed) {
       this.settledTimer = setTimeout(() => {
+        this.lastMissed = query;
         this.capture('food_search_no_page', { mentions: foods.length });
       }, SETTLED);
     }

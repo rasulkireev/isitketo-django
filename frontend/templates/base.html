@@ -88,6 +88,7 @@
                 placeholder="Search foods"
                 aria-label="Search foods"
                 autocomplete="off"
+                maxlength="100"
                 class="px-4 py-2 w-64 rounded-md border border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
               >
               <button type="submit" aria-label="Search" class="flex absolute inset-y-0 right-0 items-center px-3 text-gray-500">
@@ -96,7 +97,8 @@
                 </svg>
               </button>
             </form>
-            <div data-search-target="results" aria-live="polite"></div>
+            <div data-search-target="results" class="ph-no-capture"></div>
+            <p data-search-target="status" class="sr-only" role="status"></p>
           </div>
 
           <div class="flex lg:hidden">

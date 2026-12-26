@@ -47,6 +47,7 @@
             data-action="input->search#search"
             placeholder="Cucumber or peanut butter"
             autocomplete="off"
+            maxlength="100"
             enterkeyhint="search"
             class="px-4 py-3 pr-12 w-full text-lg rounded-md border border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
           >
@@ -58,7 +59,8 @@
         </div>
       </div>
     </form>
-    <div data-search-target="results" aria-live="polite"></div>
+    <div data-search-target="results" class="ph-no-capture"></div>
+    <p data-search-target="status" class="sr-only" role="status"></p>
   </div>
   <div class="mt-2">
     <span class="text-gray-600">Or browse </span>

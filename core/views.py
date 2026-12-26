@@ -140,7 +140,7 @@ class ProductView(DetailView):
 
 
 def search_products(request):
-    query = request.GET.get("query", "").strip()
+    query = request.GET.get("query", "").strip()[:100]
     foods = search_foods(Product.objects.all(), query)
     if query:
         match = foods[0]["match"] if foods else None

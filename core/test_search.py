@@ -2,8 +2,8 @@ import re
 
 import pytest
 from django.urls import reverse
-from structlog.testing import capture_logs
 
+from core import views
 from core.models import Product
 from core.search import clean_query, words
 from core.test_fruit_post import render_block
@@ -25,7 +25,20 @@ FOODS = [
     "Tomatoes",
     "Jalapeño peppers",
     "Tamarind",
+    "Hummus",
+    "NuPasta",
+    "Quest Protein Cookie",
+    "Scallions",
+    "Collagen Peptides by Live Conscious",
 ]
+
+
+class FakeLogger:
+    def __init__(self, logs):
+        self.logs = logs
+
+    def info(self, event, **values):
+        self.logs.append(values)
 
 
 @pytest.fixture
@@ -70,10 +83,27 @@ def test_short_names_come_before_brands_and_other_foods(search):
     assert {food["match"] for food in search("cheese")} == {"name"}
 
 
-@pytest.mark.parametrize("query, first", [("cucum", "Cucumbers"), ("cucumeber", "Cucumbers"), ("strawbery", "Strawberries")])
-def test_half_typed_and_misspelled_words_are_not_exact(search, query, first):
+@pytest.mark.parametrize(
+    "query, first, match",
+    [
+        ("cucum", "Cucumbers", "name"),
+        ("hummu", "Hummus", "name"),
+        ("pasta", "NuPasta", "name"),
+        ("quest protein cookies", "Quest Protein Cookie", "exact"),
+        ("cucumeber", "Cucumbers", "spelling"),
+        ("strawbery", "Strawberries", "spelling"),
+    ],
+)
+def test_half_typed_and_misspelled_words(search, query, first, match):
     food = search(query)[0]
-    assert (food["name"], food["match"]) == (first, "name")
+    assert (food["name"], food["match"]) == (first, match)
+
+
+def test_spelling_guesses_ignore_brands_and_loose_matches(search):
+    """These used to list "Collagen Peptides by Live Conscious" and "Scallions"."""
+    assert search("couscous") == []
+    assert search("scallop") == []
+    assert search("liver") == []
 
 
 def test_page_text_is_used_only_when_no_name_matches(search):
@@ -85,10 +115,13 @@ def test_no_results(search, query):
     assert search(query) == []
 
 
-def test_searches_are_logged_with_the_number_of_results(search):
-    with capture_logs() as logs:
-        search("oat milk")
-    assert [(log["query"], log["results"]) for log in logs if log["event"] == "User Search Initiated"] == [("oat milk", 0)]
+def test_searches_are_logged_with_the_number_of_results(search, monkeypatch):
+    logs = []
+    monkeypatch.setattr(views, "logger", FakeLogger(logs))
+    search("oat milk")
+    search("eggs" * 100)
+    assert logs[0] == {"query": "oat milk", "results": 0, "match": None}
+    assert len(logs[1]["query"]) == 100
 
 
 @pytest.mark.parametrize(
@@ -106,7 +139,7 @@ def test_questions_are_reduced_to_the_food(query, cleaned):
 
 
 def test_plural_forms_match_singular_forms():
-    for one, many in [("berry", "berries"), ("peach", "peaches"), ("radish", "radishes"), ("glass", "glasses")]:
+    for one, many in [("berry", "berries"), ("peach", "peaches"), ("radish", "radishes"), ("glass", "glasses"), ("cookie", "cookies"), ("pie", "pies")]:
         assert words(one) == words(many)
     assert words("Reese's") == words("reeses")
 
