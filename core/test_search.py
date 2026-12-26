@@ -90,8 +90,12 @@ def test_short_names_come_before_brands_and_other_foods(search):
         ("hummu", "Hummus", "name"),
         ("pasta", "NuPasta", "name"),
         ("quest protein cookies", "Quest Protein Cookie", "exact"),
+        ("quest protein cooki", "Quest Protein Cookie", "exact"),
+        ("strawberri", "Strawberries", "exact"),
+        ("strawberr", "Strawberries", "name"),
         ("cucumeber", "Cucumbers", "spelling"),
         ("strawbery", "Strawberries", "spelling"),
+        ("pomalo", "Pomelos", "spelling"),
     ],
 )
 def test_half_typed_and_misspelled_words(search, query, first, match):

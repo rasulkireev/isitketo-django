@@ -19,22 +19,23 @@ def clean_query(query):
     return question[1] if question else query
 
 
-def _singular(word):
+def _stem(word):
+    """Drop plural endings. "berry", "berries" and the half-typed "berri" all become "berri"."""
     if len(word) <= 3 or word.endswith(("ss", "us")):  # "hummus" is not a plural.
         return word
-    if len(word) > 4 and word.endswith("ies"):  # Not "pies".
-        return word[:-3] + "y"
-    if len(word) > 4 and word.endswith("ie"):  # So "cookie" matches "cookies".
-        return word[:-2] + "y"
+    if len(word) > 4 and word.endswith(("ies", "ie")):  # Not "pies".
+        return word.removesuffix("s")[:-1]
     if word.endswith(("oes", "ches", "shes", "xes", "sses")):
         return word[:-2]
-    return word[:-1] if word.endswith("s") else word
+    if re.search(r"[^aeiou]y$", word):
+        return word[:-1] + "i"
+    return word.removesuffix("s")
 
 
 def words(text):
-    """Split into plain, singular words, so "Jalapeños" and "jalapeno" are the same."""
+    """Split into plain word stems, so "Jalapeños" and "jalapeno" are the same."""
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
-    return [_singular(word) for word in re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", text))]
+    return [_stem(word) for word in re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", text))]
 
 
 def _without_brand(name):
@@ -71,14 +72,25 @@ def _match_names(wanted, query, products):
     return [{**product, "match": "name" if rank[0] else "exact"} for rank, _, _, product in ranked[:LIMIT]]
 
 
+def _similar(word, known):
+    """Return the closest known word, or None. A loose match must have the same length and the same start."""
+    for close in difflib.get_close_matches(word, known, n=5, cutoff=0.8):
+        if difflib.SequenceMatcher(None, close, word).ratio() >= 0.85:
+            return close
+        if len(close) == len(word) and close[:2] == word[:2]:
+            return close
+    return None
+
+
 def _fix_typos(wanted, products):
     """Replace unknown words with a very similar word from a food name. Short words and brands are left alone."""
-    known = {word for product in products for word in words(_without_brand(product["name"]))}
-    fixed = []
-    for word in wanted:
-        close = [] if word in known or len(word) < 5 else difflib.get_close_matches(word, known, n=1, cutoff=0.85)
-        fixed.append(close[0] if close else word)
-    return fixed
+    names = [words(_without_brand(product["name"])) for product in products]
+    known = {word for name in names for word in name}
+    foods = {name[0] for name in names if len(name) == 1}  # Try these first: "suger" is "Sugar", not "Super Bubble".
+    return [
+        word if word in known or len(word) < 5 else _similar(word, foods) or _similar(word, known) or word
+        for word in wanted
+    ]
 
 
 def search_foods(queryset, query):

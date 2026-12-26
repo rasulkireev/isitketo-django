@@ -27,6 +27,7 @@ export default class extends Controller {
 
   disconnect() {
     this.cancel();
+    clearTimeout(this.settledTimer);
     document.removeEventListener('click', this.onClickOutside);
     document.removeEventListener('keydown', this.onKeyDown);
   }
@@ -34,7 +35,6 @@ export default class extends Controller {
   // Forgets any search that is still waiting or running.
   cancel() {
     clearTimeout(this.typingTimer);
-    clearTimeout(this.settledTimer);
     this.requestId += 1;
   }
 
@@ -46,6 +46,7 @@ export default class extends Controller {
   // Runs while the visitor types.
   search() {
     this.cancel();
+    clearTimeout(this.settledTimer);
     this.typingTimer = setTimeout(() => this.update(), TYPING_PAUSE);
   }
 
@@ -62,6 +63,7 @@ export default class extends Controller {
   // Returns the foods, or null if there was nothing to show or a newer search replaced this one.
   async update() {
     this.cancel();
+    clearTimeout(this.settledTimer);
     const id = this.requestId;
     const query = this.inputTarget.value.trim();
     if (query.length < 3) {
@@ -105,16 +107,18 @@ export default class extends Controller {
       list.append(item);
     });
 
+    let status = foods.length === 1 ? '1 food found' : `${foods.length} foods found`;
     if (foods[0].match === 'text') {
-      const note = this.note(`We have no page for “${query}”. These pages mention it:`);
-      this.resultsTarget.replaceChildren(note, list, this.categoriesNote());
+      status = `We have no page for “${query}”. These pages mention it:`;
+      this.resultsTarget.replaceChildren(this.note(status), list, this.categoriesNote());
     } else if (foods[0].match === 'spelling') {
-      this.resultsTarget.replaceChildren(this.note('Did you mean:'), list);
+      status = 'Did you mean:';
+      this.resultsTarget.replaceChildren(this.note(status), list);
     } else {
       this.resultsTarget.replaceChildren(list);
     }
     this.resultsTarget.style.display = 'block';
-    this.statusTarget.textContent = foods.length === 1 ? '1 food found' : `${foods.length} foods found`;
+    this.statusTarget.textContent = status;
   }
 
   showMessage(text) {
@@ -156,7 +160,9 @@ export default class extends Controller {
       this.capture('food_search_used', {});
     }
     const missed = foods.length === 0 || foods[0].match === 'text';
-    if (missed && query !== this.lastMissed) {
+    if (!missed) {
+      this.lastMissed = null;
+    } else if (query !== this.lastMissed) {
       this.settledTimer = setTimeout(() => {
         this.lastMissed = query;
         this.capture('food_search_no_page', { mentions: foods.length });
