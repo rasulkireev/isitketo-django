@@ -2,6 +2,13 @@
 
 ## 2026-12-26
 
+- Fix the food search. The search button reloaded the page and lost what was typed, and pressing Enter before the results
+  arrived cleared the box. Both now open the food, or show the list when several foods match.
+- Put the food that was typed first: "eggs" used to open a branded Scotch egg. Singular and plural forms, small typos and
+  questions such as "is tamarind keto?" now find the right page.
+- Say so when there is no page for a food, and link to the categories.
+- Count searches in PostHog without sending what people typed.
+- Give the home page a heading, a title and a description that say what the site does.
 - Make the short answer agree with the figures below it on 30 pages, mostly beans, lentils and sugar-free syrups. Google
   shows the short answer, and three syrup pages said 0 to 1 g of net carbs above figures of 3 to 14 g.
 - Correct the taro page: a cup of cooked taro has about 39 g of net carbs. The old 23.3 g was for raw taro.
