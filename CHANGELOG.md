@@ -2,12 +2,12 @@
 
 ## 2026-12-27
 
-- Remove the suggestion that moderate drinking may be good for your health from 54 drink pages, such as gin, vodka,
+- Remove the suggestion that moderate drinking may be good for your health from 60 drink pages, such as gin, vodka,
   whiskey and red wine. They now say that no research has proven it, with links to the American Heart Association and the
   CDC.
 - Remove claims that vitamin C or vitamin B6 is good for the heart from 31 fruit, vegetable, seed and energy drink pages.
   Most trials of supplements did not find that. The 5-hour Energy pages now give the upper limit for vitamin B6.
-- Remove claims that broccoli, cauliflower, peas or olive oil fight cancer, and that choline lowers the risk of dementia.
+- Remove claims that broccoli, cauliflower, peas, olive oil or folate fight cancer, and that choline lowers the risk of dementia.
   The dementia link went to a review that found no clear benefit.
 
 ## 2026-12-26
