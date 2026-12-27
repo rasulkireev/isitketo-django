@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28
+
+- Show every food on the vegetable, fruit, beverage, snack and "other" category pages. Each of these had two addresses,
+  such as `/category/vegetables/` and `/category/Vegetables/`, and each address listed only some of the foods. The
+  capitalized address now redirects.
+- Load the categories page with one database query for all categories.
+- Redirect addresses with a missing or extra final slash, such as `/blog` or `/persimmons/`. They returned "not found".
+- Return "not found" for a category that does not exist.
+
 ## 2026-12-27
 
 - Add portions with USDA figures to the pomelo, fava bean, carrot and baby carrot pages. The baby carrot page gave 8 g of

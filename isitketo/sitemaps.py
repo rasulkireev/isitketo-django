@@ -2,6 +2,7 @@ from django.contrib import sitemaps
 from django.contrib.sitemaps import GenericSitemap
 from django.urls import reverse
 
+from core.categories import public_category
 from core.models import BlogPost, Product
 
 
@@ -42,7 +43,8 @@ class ProductCategoriesSitemap(sitemaps.Sitemap):
     changefreq = "daily"
 
     def items(self):
-        return Product.objects.values_list("category", flat=True).distinct().order_by("category")
+        stored = Product.objects.values_list("category", flat=True).distinct()
+        return sorted({public_category(category) for category in stored}, key=str.lower)
 
     def location(self, item):
         return reverse("product_category_list", kwargs={"category": item})

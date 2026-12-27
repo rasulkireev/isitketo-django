@@ -20,6 +20,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 from django.views.generic import TemplateView
 
+from core.views import product_with_slash
 from isitketo.indexnow_views import indexnow_key
 from isitketo.sitemaps import sitemaps
 
@@ -42,4 +43,6 @@ urlpatterns = (
     ]
     + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    # Last, so that it never hides a real page such as /admin/.
+    + [path("<slug:slug>/", product_with_slash, name="product_with_slash")]
 )

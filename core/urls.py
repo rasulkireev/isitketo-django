@@ -13,6 +13,7 @@ urlpatterns = [
     path("newsletter-signup/", views.newsletter_signup, name="newsletter_signup"),
     path("blog/", views.BlogView.as_view(), name="blog_posts"),
     path("blog/<slug:slug>", views.BlogPostView.as_view(), name="blog_post"),
+    path("blog/<slug:slug>/", views.blog_post_with_slash, name="blog_post_with_slash"),
     path("category/<str:category>/", views.ProductCategoryListView.as_view(), name="product_category_list"),
     path("<slug:slug>", views.ProductView.as_view(), name="product"),
 ]

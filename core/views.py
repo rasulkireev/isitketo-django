@@ -4,15 +4,17 @@ import requests
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
-from django.db.models import Count, Prefetch
-from django.db.models.functions import Lower
-from django.http import JsonResponse
-from django.shortcuts import redirect, render
-from django.views.decorators.http import require_http_methods, require_POST
+from django.db.models import Count, F, Window
+from django.db.models.functions import Lower, RowNumber
+from django.http import Http404, HttpResponsePermanentRedirect, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import Resolver404, resolve, reverse
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 from django.views.generic import DetailView, ListView, TemplateView
 from django_q.tasks import async_task
 
-from core.models import BlogPost, Product, Tag
+from core.categories import public_category
+from core.models import BlogPost, Product
 from core.search import search_foods
 from core.tasks import schedule_products_creation
 from isitketo.utils import get_isitketo_logger
@@ -59,16 +61,31 @@ class ProductsView(ListView):
     ordering = "-created_at"
 
 
+def permanent_redirect(request, url):
+    """Redirect for good and keep the query string."""
+    query = request.META.get("QUERY_STRING")
+    return HttpResponsePermanentRedirect(f"{url}?{query}" if query else url)
+
+
 class ProductCategoryListView(ListView):
     model = Product
     template_name = "pages/product_category_list.html"
     context_object_name = "products"
     paginate_by = 8
-    ordering = "-created_at"
+    ordering = ("-created_at", "-pk")
+
+    def get(self, request, *args, **kwargs):
+        requested = kwargs["category"]
+        stored = Product.objects.filter(category__iexact=requested).values_list("category", flat=True).first()
+        if stored is None:
+            raise Http404("No foods in this category")
+        self.category = public_category(stored)
+        if requested != self.category:
+            return permanent_redirect(request, reverse("product_category_list", args=[self.category]))
+        return super().get(request, *args, **kwargs)
 
     def get_queryset(self):
-        self.category = self.kwargs["category"]
-        return Product.objects.filter(category=self.category)
+        return super().get_queryset().filter(category__iexact=self.category)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -79,35 +96,39 @@ class ProductCategoryListView(ListView):
 class ProductCategories(ListView):
     template_name = "pages/product_categories.html"
     context_object_name = "categories"
+    foods_per_category = 4
 
     def get_queryset(self):
-        # Get unique categories, converting to lowercase and ordering
-        unique_categories = (
+        foods = (
             Product.objects.annotate(category_lower=Lower("category"))
-            .values_list("category_lower", flat=True)
-            .distinct()
-            .order_by("category_lower")
+            .annotate(place=Window(RowNumber(), partition_by=F("category_lower"), order_by=F("pk").asc()))
+            .filter(place__lte=self.foods_per_category)
+            .order_by("category_lower", "pk")
+            .defer("full_description", "data")
         )
-
-        queryset = []
-        for category_lower in unique_categories:
-            # Get the original category name (preserving the original case for display)
-            original_category = (
-                Product.objects.filter(category__iexact=category_lower).values_list("category", flat=True).first()
-            )
-
-            products = Product.objects.filter(category__iexact=category_lower).prefetch_related(
-                Prefetch("tags", queryset=Tag.objects.all())
-            )[:4]
-
-            queryset.append({"category": original_category, "products": products})
-
-        return queryset
+        groups = {}
+        for food in foods:
+            groups.setdefault(food.category_lower, []).append(food)
+        return [{"category": public_category(foods[0].category), "products": foods} for foods in groups.values()]
 
 
 class ProductView(DetailView):
     model = Product
     template_name = "products/product_details.html"
+
+    def get(self, request, *args, **kwargs):
+        try:
+            return super().get(request, *args, **kwargs)
+        except Http404:
+            # This route also catches /blog and /categories, so Django never adds the slash they need.
+            page = f"{request.path}/"
+            try:
+                match = resolve(page)
+            except Resolver404:
+                match = None
+            if match is None or match.url_name in SLASH_REDIRECTS:
+                raise
+            return permanent_redirect(request, page)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -137,6 +158,21 @@ class ProductView(DetailView):
                 )
 
         return context
+
+
+SLASH_REDIRECTS = {"product_with_slash", "blog_post_with_slash"}
+
+
+@require_safe
+def product_with_slash(request, slug):
+    return permanent_redirect(request, get_object_or_404(Product.objects.only("slug"), slug=slug).get_absolute_url())
+
+
+@require_safe
+def blog_post_with_slash(request, slug):
+    if not BlogPost.objects.filter(slug=slug).exists():
+        raise Http404("No blog post at this address")
+    return permanent_redirect(request, reverse("blog_post", args=[slug]))
 
 
 def search_products(request):
