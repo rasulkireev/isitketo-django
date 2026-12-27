@@ -4,6 +4,7 @@ from django.test import RequestFactory
 from django.urls import reverse
 
 from core import views
+from core.categories import public_category
 from core.models import BlogPost, Product
 from isitketo.sitemaps import ProductCategoriesSitemap
 
@@ -46,6 +47,18 @@ def test_category_page_lists_both_spellings(foods):
 def test_other_spellings_redirect_to_one_address(client, foods, path, target):
     response = client.get(path)
     assert (response.status_code, response["Location"]) == (301, target)
+
+
+@pytest.mark.parametrize(
+    "spellings, address",
+    [
+        (("fruits", "Fruits", "FRUITS"), "fruits"),
+        (("Canned Foods", "canned foods"), "Canned Foods"),
+        (("sweeteners", "Sweeteners"), "sweeteners"),
+    ],
+)
+def test_every_spelling_has_the_same_address(spellings, address):
+    assert {public_category(spelling) for spelling in spellings} == {address}
 
 
 def test_unknown_category_is_not_found(client, foods):
