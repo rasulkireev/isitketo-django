@@ -13,7 +13,7 @@
 <meta property="og:title" content="{% if object.has_plural_title %}Are{% else %}Is{% endif %} {{ object.name }} Keto Friendly? | Is it Keto" />
 <meta property="og:url" content="https://{{ request.get_host }}{{ request.path }}" />
 <meta property="og:description" content="{{ object.short_description|truncatechars:200 }}" />
-<meta property="og:image" content="{% get_media_prefix %}{{ object.image }}" />
+{% if object.image or object.ai_generated_image %}<meta property="og:image" content="{% get_media_prefix %}{{ object.image|default:object.ai_generated_image }}" />{% endif %}
 <meta property="og:locale" content="en_US" />
 
 <meta name="twitter:card" content="summary_large_image" />
@@ -21,7 +21,7 @@
 <meta name="twitter:site" content="@rasulkireev" />
 <meta name="twitter:title" content="{% if object.has_plural_title %}Are{% else %}Is{% endif %} {{ object.name }} Keto Friendly? | Is it Keto" />
 <meta name="twitter:description" content="{{ object.short_description|truncatechars:200 }}" />
-<meta name="twitter:image" content="{% get_media_prefix %}{{ object.image }}" />
+{% if object.image or object.ai_generated_image %}<meta name="twitter:image" content="{% get_media_prefix %}{{ object.image|default:object.ai_generated_image }}" />{% endif %}
 {% endblock meta %}
 
 {% block content %}
@@ -33,6 +33,7 @@
   </h1>
 
   <div class="overflow-hidden">
+    {% if object.compressed_ai_generated_image or object.image %}
     <div class="flex justify-center mb-8">
       <div class="h-64 sm:h-96">
         {% if object.compressed_ai_generated_image %}
@@ -42,20 +43,17 @@
             alt="{{ object.name }}"
             class="object-contain w-full h-full"
           >
-        {% elif object.image %}
+        {% else %}
           <img
             src="{% get_media_prefix %}{{ object.image }}"
             loading="lazy"
             alt="{{ object.name }}"
             class="object-contain w-full h-full"
           >
-        {% else %}
-          <div class="flex justify-center items-center w-full h-full bg-gray-200">
-            <span class="text-gray-500">No image available</span>
-          </div>
         {% endif %}
       </div>
     </div>
+    {% endif %}
     <p class="mb-8 text-xl leading-8 text-gray-700">
       <span class="font-semibold text-gray-900">Answer:</span> {{ object.short_description }}
     </p>
@@ -121,7 +119,7 @@
       "@type": "WebPage",
       "@id": "https://{{ request.get_host }}/{{ object.slug }}"
     },
-    "image": "{% if object.image %}{{ object.image.url }}{% elif object.ai_generated_image %}{{ object.ai_generated_image.url }}{% endif %}",
+    {% if object.image %}"image": "{{ object.image.url }}",{% elif object.ai_generated_image %}"image": "{{ object.ai_generated_image.url }}",{% endif %}
     "datePublished": "{{ object.created_at|date:'c' }}",
     "dateModified": "{{ object.updated_at|date:'c' }}",
     "author": {

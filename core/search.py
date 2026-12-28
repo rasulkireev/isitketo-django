@@ -10,7 +10,31 @@ MIN_LENGTH = 3
 LIMIT = 10
 TEXT_LIMIT = 5
 # People type whole questions into a box on a site called Is It Keto.
-QUESTION = re.compile(r"^(?:is|are|can i (?:eat|have|drink))\s+(.+?)(?:\s+(?:on\s+)?keto(?:[\s-]+friendly)?)?\s*\?*$", re.I)
+QUESTION = re.compile(
+    r"^(?:is|are|can i (?:eat|have|drink))\s+(.+?)(?:\s+(?:on\s+)?keto(?:[\s-]+friendly)?)?\s*\?*$", re.I
+)
+
+# Other names for foods that have a page: "brinjal" used to find nothing.
+OTHER_NAMES = {
+    "aubergine": "eggplant",
+    "beetroot": "beets",
+    "bhindi": "okra",
+    "brinjal": "eggplant",
+    "broad beans": "fava-beans",
+    "carambola": "star-fruit",
+    "coca cola zero sugar": "coke-zero",
+    "courgette": "zucchini",
+    "groundnuts": "peanuts",
+    "lady finger": "okra",
+    "lotus biscuits": "biscoff-cookies",
+    "mangetout": "snow-peas",
+    "pitaya": "dragon-fruit",
+    "prawns": "shrimp",
+    "rocket": "arugula",
+    "speculoos": "biscoff-cookies",
+    "spring onions": "scallions",
+    "swede": "rutabaga",
+}
 
 
 def clean_query(query):
@@ -72,8 +96,16 @@ def _match_names(typed, query, products):
             name = product["name"].lower()
             # "Egg" and "Eggs" are separate pages. Put the one that was typed first.
             ranked.append((rank, name != query.lower(), name, product))
+    pages = {product["slug"]: product for product in products}
+    for other_name, slug in OTHER_NAMES.items():
+        rank = _rank(typed, other_name) if slug in pages else None
+        if rank:
+            ranked.append((rank, other_name != query.lower(), other_name, pages[slug]))
     ranked.sort(key=lambda item: item[:3])
-    return [{**product, "match": "name" if rank[0] else "exact"} for rank, _, _, product in ranked[:LIMIT]]
+    best = {}
+    for rank, _, _, product in ranked:
+        best.setdefault(product["slug"], {**product, "match": "name" if rank[0] else "exact"})
+    return list(best.values())[:LIMIT]
 
 
 def _closest(word, known, foods):
@@ -99,7 +131,7 @@ def _fix_typos(typed, products):
 def search_foods(queryset, query):
     """Return up to ten foods as dicts with name, slug and match.
 
-    match is "exact" when the food is what was typed, "name" when its name contains the words, "spelling" when it
+    match is "exact" when the food is what was typed, also under another name, "name" when its name contains the words, "spelling" when it
     contains a similar word, and "text" when no name matches and only the page text mentions the phrase.
     """
     query = clean_query(query)
