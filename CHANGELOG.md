@@ -8,6 +8,13 @@
 - Load the categories page with one database query for all categories.
 - Redirect addresses with a missing or extra final slash, such as `/blog` or `/persimmons/`. They returned "not found".
 - Return "not found" for a category that does not exist.
+- Add portions with USDA figures to the persimmon, kiwi, mandarin, cranberry and popcorn pages, including golden kiwis,
+  dried cranberries, cranberry sauce and juice, and microwave popcorn.
+- Correct the Guinness Draught page: a 16 fl oz pint has about 12.5 g of carbs, not 18 g. Use the producer's or the
+  label's figures on the Guinness Extra Stout and Stella Artois pages, and compare them with light and regular beer.
+- Make the short answer agree with the figures below it on 11 more pages: seven popcorn pages, Snickers, American cheese,
+  white table wine and Barefoot Pinot Grigio.
+- Give the net carbs in the short answers on the clementine, tangerine and satsuma pages.
 
 ## 2026-12-27
 
