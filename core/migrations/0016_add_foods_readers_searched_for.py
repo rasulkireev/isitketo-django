@@ -3,7 +3,7 @@
 
 Sources, read on 2026-12-29:
 - USDA FoodData Central. The record number is in each link. Net carbs are carbs minus fiber.
-- Marmite: UK label photo on Open Food Facts 5000184201199. The New Zealand product is a different one (marmite.co.nz/faqs).
+- Marmite: UK label photo on Open Food Facts 5000184201199 (the typed serving size there is wrong). The New Zealand product is a different one (marmite.co.nz/faqs).
 - Vegemite: vegemite.com.au product page.
 - Aperol: sugar per liter from Vinmonopolet, Norway's state wine and spirits shop. Spritz recipe from aperol.com.
 - Biscoff: US product pages on biscoff.com.
@@ -63,7 +63,7 @@ YEAST_SPREADS = f"""| Spread | Portion on the label | Carbs per portion | Carbs 
 | [Marmite, UK]({MARMITE_LABEL}) | 8 g | 2.4 g | 30 g |
 | [Vegemite, Australia]({VEGEMITE_SITE}) | 5 g | Less than 1 g | 11.1 g |
 """
-TOAST = f"""The bread has most of the carbs. One 25 g slice of [white bread]({USDA.format(174924)}) has 11.7 g of net carbs. Try the spread on a [low-carb bread](/bread) or stir a little into a stew."""
+TOAST = f"""One 25 g slice of [white bread]({USDA.format(174924)}) has 11.7 g of net carbs. That is more than half of a 20 g daily limit. Try the spread on a [low-carb bread](/bread) or stir a little into a stew."""
 MAOI = f"""### Who should be careful with it?
 
 People who take an MAOI, such as phenelzine, can have a serious reaction to foods that are high in tyramine. [MedlinePlus]({PHENELZINE}) names fermented yeast products among the foods that may contain it. If you take one of these medicines, ask your doctor or pharmacist before you eat yeast spreads."""
@@ -71,15 +71,19 @@ People who take an MAOI, such as phenelzine, can have a serious reaction to food
 MARMITE = f"""Marmite is a salty spread made from yeast. You use so little of it that the carbs stay low:
 
 {YEAST_SPREADS}
-The Marmite label counts 8 g for two slices of bread. If you use less, count 0.3 g of carbs for each gram. Labels in the UK leave fiber out of the carbs, so do not subtract it again.
+The photo of the Marmite label shows 8 g for two slices of bread. If you use less, count 0.3 g of carbs for each gram. Labels in the UK leave fiber out of the carbs, so do not subtract it again.
 
 ### Is Marmite on toast keto?
 
-Not on regular bread. {TOAST}
+It is hard to fit on regular bread. {TOAST}
 
 ### Is Marmite the same everywhere?
 
 No. The Marmite sold in New Zealand comes from [a different company and has a different recipe]({MARMITE_NZ}). The figures above are for the UK one, so check the label on your jar.
+
+### Is Marmite gluten-free?
+
+No. The UK label lists barley, wheat, oats and rye.
 
 ### Is Marmite high in salt?
 
@@ -91,11 +95,11 @@ Yes. The UK label lists 0.86 g of salt in an 8 g portion.
 VEGEMITE = f"""Vegemite is a salty Australian spread made from yeast. One serving has about 0.6 g of carbs:
 
 {YEAST_SPREADS}
-The producer lists fiber separately, so do not subtract it from the carbs.
+Australian labels leave fiber out of the carbs, so do not subtract it again.
 
 ### Is Vegemite on toast keto?
 
-Not on regular bread. {TOAST}
+It is hard to fit on regular bread. {TOAST}
 
 ### Is Vegemite lower in carbs than Marmite?
 
@@ -123,7 +127,7 @@ No. The [producer's recipe]({APEROL_SPRITZ}) has 60 ml of Aperol, 90 ml of Prose
 
 ### What can you drink instead?
 
-- A glass of Brut [Prosecco](/prosecco) without the Aperol has about 3.5 g of carbs per 5 fl oz.
+- Brut [Prosecco](/prosecco) without the Aperol. USDA's estimate for sparkling wine is about 3.5 g of carbs per 5 fl oz.
 - [Gin](/gin) with plain soda water has no carbs. Tonic water usually contains sugar.
 
 Do not drink alcohol for your health. The American Heart Association says that [no research has proven]({AHA}) that alcohol improves heart health. The CDC says that [even moderate drinking may raise your risk]({CDC}) of death and chronic disease, compared with not drinking.
@@ -148,7 +152,7 @@ No. The spread is made from the cookies, with added oil and sugar. One tablespoo
 
 ### Is speculoos the same as Biscoff?
 
-Speculoos is a kind of spiced cookie, and Biscoff is the Lotus brand of it. Other brands are also made with flour and sugar unless the label says otherwise.
+Speculoos is a kind of spiced cookie, and Biscoff is the Lotus brand of it. Check the label of other brands too.
 
 ### What can you eat instead?
 
@@ -171,7 +175,7 @@ Eggplant soaks up a lot of oil, which adds fat but no carbs. Breadcrumbs and flo
 
 ### What about baba ganoush and moussaka?
 
-Baba ganoush is mostly eggplant, tahini, lemon and oil, so a few spoonfuls can fit. Pita bread is the problem. Moussaka often contains potatoes and a sauce thickened with flour, so check the recipe.
+Baba ganoush is mostly eggplant, tahini, lemon and oil, so a small portion can fit. Recipes differ, and pita bread adds many carbs. Moussaka often contains potatoes and a sauce thickened with flour, so check the recipe.
 
 *Update, December 29, 2026: we added cooked eggplant and its other names. We removed a claim that a compound in eggplant protects brain cells, because the page gave no source.*
 """

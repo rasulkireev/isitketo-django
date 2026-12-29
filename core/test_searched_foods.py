@@ -141,6 +141,9 @@ def search(client, query):
         ("aperol", "aperol", "exact"),
         ("marmite", "marmite", "exact"),
         ("vegemi", "vegemite", "name"),
+        ("edamame beans", "edamame", "exact"),
+        ("lotus biscoff cookies", "biscoff-cookies", "exact"),
+        ("yeast extract", "marmite", "exact"),
     ],
 )
 def test_searches_that_found_nothing(client, pages, query, slug, match):
@@ -152,6 +155,15 @@ def test_searches_that_found_nothing(client, pages, query, slug, match):
 def test_a_food_is_listed_once(client, db):
     Product.objects.create(slug="fava-beans", name="Fava beans", rating=1, short_description="Text.")
     assert search(client, "beans") == [{"slug": "fava-beans", "name": "Fava beans", "match": "name"}]
+
+
+def test_half_typed_other_names_do_not_hide_foods(client, db):
+    for slug, name in [("dragon-fruit", "Dragon Fruit"), ("star-fruit", "Star fruit"), ("carrots", "Carrots")]:
+        Product.objects.create(slug=slug, name=name, rating=2, short_description="Text.")
+    Product.objects.create(slug="bread", name="Bread", rating=1, short_description="Not keto, and neither is pita.")
+    assert [food["slug"] for food in search(client, "pita")] == ["bread"]
+    assert [food["slug"] for food in search(client, "car")] == ["carrots"]
+    assert [food["slug"] for food in search(client, "pitay")] == ["dragon-fruit"]
 
 
 def test_other_names_need_a_page(client, db):
