@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29
+
+- Add pages for five foods that readers typed into the food search and did not find: edamame, Marmite, Vegemite, Aperol
+  and Biscoff cookies. The figures come from USDA, the producers, a UK label and Norway's state wine and spirits shop.
+- Find foods under other names in the search, such as "brinjal" and "aubergine" for eggplant.
+- Add cooked portions to the eggplant page and remove a claim about brain cells that had no source.
+- Leave out the grey "No image available" box on food pages, and give social networks the generated image when a page has
+  no photo. Those pages used to share a broken image address.
+
 ## 2026-12-28
 
 - Show every food on the vegetable, fruit, beverage, snack and "other" category pages. Each of these had two addresses,

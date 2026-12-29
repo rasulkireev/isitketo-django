@@ -1,10 +1,8 @@
-import random
-
 import requests
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
-from django.db.models import Count, F, Window
+from django.db.models import F, Window
 from django.db.models.functions import Lower, RowNumber
 from django.http import Http404, HttpResponsePermanentRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -22,34 +20,27 @@ from isitketo.utils import get_isitketo_logger
 logger = get_isitketo_logger(__name__)
 
 
+def illustrated_keto_foods(foods):
+    """Pick four random foods with the best rating that have a picture."""
+    foods = foods.filter(rating=5).exclude(compressed_ai_generated_image="", compressed_image="")
+    return [
+        {
+            "image_url": (food.compressed_ai_generated_image or food.compressed_image).url,
+            "keto_meter_image": f"vendors/images/keto-meter-{food.rating}.png",
+            "name": food.name,
+            "slug": food.slug,
+        }
+        for food in foods.defer("full_description", "data").order_by("?")[:4]
+    ]
+
+
 class HomeView(TemplateView):
     template_name = "pages/home.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        count = Product.objects.filter(rating=5).aggregate(count=Count("id"))["count"]
-        random_indices = random.sample(range(count), min(4, count))
-        perfect_keto_foods = [Product.objects.filter(rating=5)[index] for index in random_indices]
-
-        context["other_keto_foods"] = []
-        for product in perfect_keto_foods:
-            image_url = None
-            if product.compressed_ai_generated_image:
-                image_url = product.compressed_ai_generated_image.url
-            elif product.compressed_image:
-                image_url = product.compressed_image.url
-
-            if image_url:
-                context["other_keto_foods"].append(
-                    {
-                        "image_url": image_url,
-                        "keto_meter_image": f"vendors/images/keto-meter-{product.rating}.png",
-                        "name": product.name,
-                        "slug": product.slug,
-                    }
-                )
-
+        context["other_keto_foods"] = illustrated_keto_foods(Product.objects.all())
         return context
 
 
@@ -135,28 +126,7 @@ class ProductView(DetailView):
 
         context["keto_meter_image_path"] = f"vendors/images/keto-meter-{self.object.rating}.png"
 
-        count = Product.objects.filter(rating=5).exclude(id=self.object.id).aggregate(count=Count("id"))["count"]
-        random_indices = random.sample(range(count), min(4, count))
-        perfect_keto_foods = [Product.objects.filter(rating=5)[index] for index in random_indices]
-
-        context["other_keto_foods"] = []
-        for product in perfect_keto_foods:
-            image_url = None
-            if product.compressed_ai_generated_image:
-                image_url = product.compressed_ai_generated_image.url
-            elif product.compressed_image:
-                image_url = product.compressed_image.url
-
-            if image_url:
-                context["other_keto_foods"].append(
-                    {
-                        "image_url": image_url,
-                        "keto_meter_image": f"vendors/images/keto-meter-{product.rating}.png",
-                        "name": product.name,
-                        "slug": product.slug,
-                    }
-                )
-
+        context["other_keto_foods"] = illustrated_keto_foods(Product.objects.exclude(pk=self.object.pk))
         return context
 
 

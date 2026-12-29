@@ -10,7 +10,34 @@ MIN_LENGTH = 3
 LIMIT = 10
 TEXT_LIMIT = 5
 # People type whole questions into a box on a site called Is It Keto.
-QUESTION = re.compile(r"^(?:is|are|can i (?:eat|have|drink))\s+(.+?)(?:\s+(?:on\s+)?keto(?:[\s-]+friendly)?)?\s*\?*$", re.I)
+QUESTION = re.compile(
+    r"^(?:is|are|can i (?:eat|have|drink))\s+(.+?)(?:\s+(?:on\s+)?keto(?:[\s-]+friendly)?)?\s*\?*$", re.I
+)
+
+# Other names for foods that have a page: "brinjal" used to find nothing.
+OTHER_NAMES = {
+    "aubergine": "eggplant",
+    "beetroot": "beets",
+    "bhindi": "okra",
+    "brinjal": "eggplant",
+    "broad beans": "fava-beans",
+    "carambola": "star-fruit",
+    "coca cola zero sugar": "coke-zero",
+    "coke zero sugar": "coke-zero",
+    "courgette": "zucchini",
+    "edamame beans": "edamame",
+    "groundnuts": "peanuts",
+    "lotus biscoff": "biscoff-cookies",
+    "lotus biscoff cookies": "biscoff-cookies",
+    "lotus biscuits": "biscoff-cookies",
+    "mangetout": "snow-peas",
+    "pitaya": "dragon-fruit",
+    "prawns": "shrimp",
+    "rocket": "arugula",
+    "speculoos": "biscoff-cookies",
+    "spring onions": "scallions",
+    "swede": "rutabaga",
+}
 
 
 def clean_query(query):
@@ -66,14 +93,29 @@ def _rank(typed, name):
 
 def _match_names(typed, query, products):
     ranked = []
+
+    def add(name, product, is_other_name):
+        rank = _rank(typed, name)
+        if rank is None:
+            return
+        if is_other_name and rank[0] > 1 and len(query) < max(5, len(name) * 2 / 3):
+            return  # "Pita" is bread, not the start of "pitaya". Wait until most of the name is there.
+        # A half-typed other name comes after foods that really have the word in their name.
+        # "Egg" and "Eggs" are separate pages. Put the one that was typed first.
+        name = name.lower()
+        ranked.append(((is_other_name and rank[0] > 0, rank, name != query.lower(), name), product))
+
     for product in products:
-        rank = _rank(typed, product["name"])
-        if rank:
-            name = product["name"].lower()
-            # "Egg" and "Eggs" are separate pages. Put the one that was typed first.
-            ranked.append((rank, name != query.lower(), name, product))
-    ranked.sort(key=lambda item: item[:3])
-    return [{**product, "match": "name" if rank[0] else "exact"} for rank, _, _, product in ranked[:LIMIT]]
+        add(product["name"], product, False)
+    pages = {product["slug"]: product for product in products}
+    for other_name, slug in OTHER_NAMES.items():
+        if slug in pages:
+            add(other_name, pages[slug], True)
+    ranked.sort(key=lambda item: item[0])
+    foods = {}
+    for (_, rank, _, _), product in ranked:
+        foods.setdefault(product["slug"], {**product, "match": "name" if rank[0] else "exact"})
+    return list(foods.values())[:LIMIT]
 
 
 def _closest(word, known, foods):
@@ -89,7 +131,9 @@ def _closest(word, known, foods):
 
 def _fix_typos(typed, products):
     """Replace unknown words with similar words from food names. Short words and brands are left alone."""
+    pages = {product["slug"] for product in products}
     names = [words(_without_brand(product["name"])) for product in products]
+    names += [words(other_name) for other_name, slug in OTHER_NAMES.items() if slug in pages]
     stems = {stem(word) for name in names for word in name}
     known = stems | {word for name in names for word in name}
     foods = {form for name in names if len(name) == 1 for form in (name[0], stem(name[0]))}
@@ -99,8 +143,9 @@ def _fix_typos(typed, products):
 def search_foods(queryset, query):
     """Return up to ten foods as dicts with name, slug and match.
 
-    match is "exact" when the food is what was typed, "name" when its name contains the words, "spelling" when it
-    contains a similar word, and "text" when no name matches and only the page text mentions the phrase.
+    match is "exact" when the food is what was typed, also under another name, "name" when its name contains the words,
+    "spelling" when it contains a similar word, and "text" when no name matches and only the page text mentions the
+    phrase.
     """
     query = clean_query(query)
     typed = words(query)
