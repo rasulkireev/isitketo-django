@@ -154,7 +154,7 @@ def search(client, query):
         ("vegemi", "vegemite", "name"),
         ("edamame beans", "edamame", "exact"),
         ("lotus biscoff cookies", "biscoff-cookies", "exact"),
-        ("yeast extract", "marmite", "exact"),
+        ("lotus", "biscoff-cookies", "name"),
         ("aubergnie", "eggplant", "spelling"),
     ],
 )

@@ -37,7 +37,6 @@ OTHER_NAMES = {
     "speculoos": "biscoff-cookies",
     "spring onions": "scallions",
     "swede": "rutabaga",
-    "yeast extract": "marmite",
 }
 
 
@@ -99,7 +98,7 @@ def _match_names(typed, query, products):
         rank = _rank(typed, name)
         if rank is None:
             return
-        if is_other_name and rank[0] and len(query) < max(5, len(name) * 2 / 3):
+        if is_other_name and rank[0] > 1 and len(query) < max(5, len(name) * 2 / 3):
             return  # "Pita" is bread, not the start of "pitaya". Wait until most of the name is there.
         # A half-typed other name comes after foods that really have the word in their name.
         # "Egg" and "Eggs" are separate pages. Put the one that was typed first.
