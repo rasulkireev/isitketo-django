@@ -8,6 +8,13 @@
 - Add cooked portions to the eggplant page and remove a claim about brain cells that had no source.
 - Leave out the grey "No image available" box on food pages, and give social networks the generated image when a page has
   no photo. Those pages used to share a broken image address.
+- Correct the Diet Coke page: in the US it is sweetened with aspartame. The page named acesulfame potassium instead. Add
+  the current label, the 2023 aspartame reviews and the warning for people with PKU here and on the Coke Zero page.
+- Correct the tofu page: half a cup of firm tofu has about 2.5 g of net carbs. The page said 2 to 8 g without a source.
+- Add portions to the raspberry, durian, breadfruit and mulberry pages, label figures for twelve kinds of Spam, and a
+  sourced figure for broccolini. Mulberries now say that a small portion can fit.
+- Remove links to a recipe site that no longer exists from 48 pages, and claims that raspberries strengthen the immune
+  system and are rich in vitamin A.
 
 ## 2026-12-28
 
