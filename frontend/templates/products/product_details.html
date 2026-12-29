@@ -16,7 +16,7 @@
 {% if object.image or object.ai_generated_image %}<meta property="og:image" content="{% get_media_prefix %}{{ object.image|default:object.ai_generated_image }}" />{% endif %}
 <meta property="og:locale" content="en_US" />
 
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="{% if object.image or object.ai_generated_image %}summary_large_image{% else %}summary{% endif %}" />
 <meta name="twitter:creator" content="@rasulkireev" />
 <meta name="twitter:site" content="@rasulkireev" />
 <meta name="twitter:title" content="{% if object.has_plural_title %}Are{% else %}Is{% endif %} {{ object.name }} Keto Friendly? | Is it Keto" />

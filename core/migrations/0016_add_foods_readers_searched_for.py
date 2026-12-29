@@ -267,8 +267,8 @@ def remove_pages(apps, schema_editor):
     product_model = apps.get_model("core", "Product")
     restore_corrections(product_model, CORRECTIONS, BACKUP_KEY)
     for slug, fields in PAGES.items():
-        # Keep a page that was edited after it was added.
-        product_model.objects.filter(slug=slug, **fields).delete()
+        # Keep a page that was edited or got a picture after it was added.
+        product_model.objects.filter(slug=slug, image="", ai_generated_image="", **fields).delete()
 
 
 class Migration(migrations.Migration):

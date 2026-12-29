@@ -132,7 +132,9 @@ def _closest(word, known, foods):
 
 def _fix_typos(typed, products):
     """Replace unknown words with similar words from food names. Short words and brands are left alone."""
+    pages = {product["slug"] for product in products}
     names = [words(_without_brand(product["name"])) for product in products]
+    names += [words(other_name) for other_name, slug in OTHER_NAMES.items() if slug in pages]
     stems = {stem(word) for name in names for word in name}
     known = stems | {word for name in names for word in name}
     foods = {form for name in names if len(name) == 1 for form in (name[0], stem(name[0]))}

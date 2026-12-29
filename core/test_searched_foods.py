@@ -10,6 +10,7 @@ from core.models import Product
 from core.search import OTHER_NAMES
 from core.templatetags.markdown_extras import markdown
 from core.test_fruit_post import render_block
+from core.views import illustrated_keto_foods
 
 migration = import_module("core.migrations.0016_add_foods_readers_searched_for")
 PAGES = migration.PAGES
@@ -107,6 +108,7 @@ def test_page_without_an_image(rf, pages):
     html = render_page(rf, Product.objects.get(slug="marmite"))
     assert "No image available" not in html
     assert 'property="og:image"' not in html and 'name="twitter:image"' not in html
+    assert 'name="twitter:card" content="summary"' in html
     assert "image" not in schema(html)
     assert schema(html)["headline"] == "Is Marmite Keto Friendly?"
     assert "Are Biscoff Cookies Keto Friendly?" in render_page(rf, Product.objects.get(slug="biscoff-cookies"))
@@ -121,6 +123,15 @@ def test_an_image_is_shared(rf, db, field):
     assert re.search(r'property="og:image" content="[^"]*a/beer\.webp"', html)
     assert re.search(r'name="twitter:image" content="[^"]*a/beer\.webp"', html)
     assert schema(html)["image"].endswith("a/beer.webp")
+
+
+def test_only_foods_with_a_picture_are_recommended(pages):
+    for number in range(5):
+        field = "compressed_image" if number % 2 else "compressed_ai_generated_image"
+        Product.objects.create(slug=f"food-{number}", name="Food", rating=5, **{field: f"{number}.jpg"})
+    foods = illustrated_keto_foods(Product.objects.exclude(slug="food-4"))
+    assert {food["slug"] for food in foods} == {"food-0", "food-1", "food-2", "food-3"}
+    assert all(food["image_url"].endswith(".jpg") for food in foods)
 
 
 def search(client, query):
@@ -144,6 +155,7 @@ def search(client, query):
         ("edamame beans", "edamame", "exact"),
         ("lotus biscoff cookies", "biscoff-cookies", "exact"),
         ("yeast extract", "marmite", "exact"),
+        ("aubergnie", "eggplant", "spelling"),
     ],
 )
 def test_searches_that_found_nothing(client, pages, query, slug, match):
