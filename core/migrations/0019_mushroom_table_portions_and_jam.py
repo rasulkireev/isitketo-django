@@ -451,7 +451,7 @@ CORRECTIONS = {
             "rating": 4,
             "short_description": "A Dirty Martini is keto-friendly. It's made with gin or vodka, which have zero carbs, and olive brine, which is low in carbs. The olives used for garnish are also low-carb. Just avoid any added sugars or sweet mixers.",
         },
-        "short_description": "A dirty martini fits keto. Gin or vodka, dry vermouth, olives and brine add up to less than 1 g of carbs.",
+        "short_description": "A dirty martini fits keto. Gin and vodka have no carbs. Half an ounce of dry vermouth and three olives add about 0.4 g.",
         "full_description": DIRTY_MARTINI,
     },
 }
