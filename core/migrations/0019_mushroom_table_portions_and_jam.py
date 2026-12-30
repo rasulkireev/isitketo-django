@@ -59,7 +59,7 @@ MOREL = mushroom(
 """,
     f"""### Can you eat morels raw?
 
-No. People have become ill after eating raw or undercooked morels. The FDA says that [cooking lowers the risk but does not remove it]({FDA_MORELS}). It also warns that toxic false morels can look like real ones, and that even experts find wild mushrooms hard to identify.
+No. People have become ill after eating raw or undercooked morels. The FDA says that [cooking lowers the risk but does not remove it]({FDA_MORELS}). It also warns that false morels can look like real ones. They are toxic even when cooked, and even experts find wild mushrooms hard to identify.
 """,
 )
 
@@ -168,7 +168,7 @@ LIMA_BEANS = f"""Lima beans, also called butter beans, are high in carbs. Even h
 | [Baby, cooked from dry]({USDA.format(172422)}) | 91 g | 14.2 g |
 | [Green, cooked from fresh]({USDA.format(169135)}) | 85 g | 15.5 g |
 
-Net carbs are total carbs minus fiber. The canned figure includes the liquid. Keto diets often limit carbs to {KETO_LIMIT}.
+Net carbs are total carbs minus fiber. Keto diets often limit carbs to {KETO_LIMIT}.
 
 ### Are baby lima beans or butter beans lower in carbs?
 
@@ -219,7 +219,7 @@ JAMESON = f"""Jameson Irish Whiskey has no carbs. The flavored versions and the 
 | [Ginger & Lime, canned drink]({JAMESON_LABEL.format("L004L1")}) | 7 g | about 25 g in 12 fl oz (355 ml) |
 | [Lemonade, canned drink]({JAMESON_LABEL.format("L012MC")}) | 8 g | about 28 g in 12 fl oz |
 
-We worked out the servings from the figures per 100 ml. The labels round to whole grams, so 0 g may hide a trace.
+We worked out the servings from the figures per 100 ml. The figures per 100 ml are whole grams, so 0 g may hide a trace. The canned drinks are the 5% alcohol versions, and other versions may differ.
 
 ### Is Jameson Orange keto?
 
@@ -273,11 +273,11 @@ Watch for juice, syrup, sweet vermouth and liqueurs. Espresso martinis, lemon dr
 
 ### Is the olive brine a problem?
 
-It has no real carbs, but it is very salty. Keep that in mind if you limit salt.
+Probably not for carbs, although we found no figure for it. It is very salty, so keep that in mind if you limit salt.
 
 {ALCOHOL}
 
-*Update, December 30, 2026: we replaced figures without a source with an example that you can check. The page called olives a source of vitamin E and iron, but three olives have very little of either.*
+*Update, December 30, 2026: we replaced figures without a source with an example that you can check. We also removed a note about vitamin E and iron, because three olives have very little of either.*
 """
 
 JAM = f"""Regular jam is mostly sugar. A tablespoon can use up more than half of a strict 20 g limit:
@@ -303,7 +303,7 @@ Usually not. Jam that is sweetened with fruit juice still has about 10 g of net 
 
 ### What can you use instead?
 
-Mash fresh [raspberries](/raspberries) with a fork. A quarter cup of raspberries (31 g) has 1.7 g of net carbs, and you can add a sweetener such as [erythritol](/erythritol). Remember the bread too: [regular bread](/bread) has far more carbs than a thin layer of jam.
+Mash fresh [raspberries](/raspberries) with a fork. A quarter cup of raspberries (31 g) has 1.7 g of net carbs, and you can add a sweetener such as [erythritol](/erythritol). Remember to count the [bread](/bread) too.
 
 We also have a page on [low-sugar jams and marmalades](/jams-preserves-marmalades-low-sugar).
 """
@@ -461,7 +461,7 @@ SENTENCES = {
     "the-ultimate-dirty-martini-by-outback-steakhouse": [
         (
             "For keto dieters, the benefits include enjoying a flavorful alcoholic beverage without compromising ketosis. The olive brine may provide small amounts of electrolytes, which can be beneficial for maintaining hydration on a keto diet.",
-            "Our page on the [dirty martini](/dirty-martini) lists the carbs and calories by ingredient. Alcohol does not help you stay hydrated.",
+            "Our page on the [dirty martini](/dirty-martini) lists the carbs by ingredient and the calories in the vodka or gin. Alcohol does not help you stay hydrated.",
         ),
     ],
 }
