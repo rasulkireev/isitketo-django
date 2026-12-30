@@ -6,7 +6,7 @@ Sources, read on 2026-12-30:
 - Red Bull Sugarfree with aspartame: USDA branded record 2493128, a variety pack published in 2023.
 - Diet Dr Pepper and the Canada Dry, A&W and Sunkist Zero Sugar sodas: kdpproductfacts.com, the producer's catalog. It lists no "diet" version of the last three.
 - Barq's Zero Sugar: USDA branded record 2744016. Fanta Zero Sugar: coca-cola.com.
-- Mountain Dew Zero Sugar and Diet Mountain Dew: label photos on Open Food Facts 0012000192722, 0012000001345 and 0012000809972.
+- Mountain Dew Zero Sugar and Diet Mountain Dew: label photos on Open Food Facts 0012000192722 and 0012000001345.
 - Caffeine: FDA consumer update.
 """
 
@@ -17,6 +17,8 @@ from django.db import migrations
 from core.content_corrections import apply_corrections, restore_corrections
 
 BACKUP_KEY = "before_0018_correction"
+PHOTO_KEY = "before_0018_photo"
+PHOTO_PAGE = "red-bull-total-zero"
 USDA = "https://fdc.nal.usda.gov/food-details/{}/nutrients"
 OFF = "https://world.openfoodfacts.org/product/{}"
 KDP = "https://www.kdpproductfacts.com/product/{}"
@@ -117,7 +119,7 @@ MOUNTAIN_DEW = soda(
     f"""
 ### Is Diet Mountain Dew keto?
 
-Yes. [Diet Mountain Dew]({OFF.format("0012000809972")}) also lists 0 g of carbs in 12 fl oz. It has [the same three sweeteners]({OFF.format("0012000001345")}), so the PKU warning applies to it too. Its label also lists a little concentrated orange juice.
+Yes. [Diet Mountain Dew]({OFF.format("0012000001345")}) lists less than 1 g of carbs per bottle. Its ingredients include a little concentrated orange juice. It has the same three sweeteners, so the PKU warning applies to it too.
 """,
 ).replace(
     "and two shopping links.*",
@@ -166,7 +168,7 @@ Red Bull lists erythritol, [sucralose](/sucralose) and [monk fruit](/monk-fruit)
 
 ### Is this the same as Red Bull Total Zero?
 
-Red Bull's US site no longer lists Total Zero. It lists Red Bull Zero and [Red Bull Sugarfree](/red-bull-sugar-free). If you have an older can, use the figures and ingredients on it.
+Red Bull's US site no longer lists Total Zero. It lists Red Bull Zero and [Red Bull Sugarfree](/red-bull-sugar-free). If you have an older can, use the figures and ingredients on it. If you have phenylketonuria (PKU), check it for aspartame.
 
 ### How much caffeine does it have?
 
@@ -241,7 +243,7 @@ CORRECTIONS = {
             "rating": 4,
             "short_description": "Mountain Dew's new Zero Sugar option is keto-friendly, as it's zero carbs and uses only keto-friendly sweeteners.",
         },
-        "short_description": "Mountain Dew Zero Sugar fits keto, and so does Diet Mountain Dew. Both US labels list 0 g of carbs. Both contain aspartame.",
+        "short_description": "Mountain Dew Zero Sugar fits keto, and so does Diet Mountain Dew. The US labels list 0 g and less than 1 g of carbs. Both contain aspartame.",
         "full_description": MOUNTAIN_DEW,
     },
     "red-bull-sugar-free": {
@@ -292,6 +294,13 @@ SENTENCES = {
     ],
 }
 
+SHORT_ANSWERS = {
+    "red-bull": (
+        "Classic Red Bull contains too much sugar to be keto-friendly, but zero-sugar and zero-calorie alternatives are available.",
+        "Regular Red Bull does not fit keto. An 8.4 fl oz can has about 28 g of carbs. Red Bull Sugarfree has 2 g.",
+    ),
+}
+
 
 def new_text(slug, text):
     for old, new in SENTENCES[slug]:
@@ -301,23 +310,51 @@ def new_text(slug, text):
     return text
 
 
+def remove_photo(product_model):
+    """The Red Bull Zero page has a photo of an old Total Zero can marked "zero carb". Keep the file, but do not show it."""
+    product = product_model.objects.filter(slug=PHOTO_PAGE, data__has_key=BACKUP_KEY).first()
+    if product and "total-zero" in product.image.name:
+        photo = {"image": product.image.name, "compressed_image": product.compressed_image.name}
+        product.data = {**product.data, PHOTO_KEY: photo}
+        product.image = product.compressed_image = ""
+        product.save()
+
+
+def restore_photo(product_model):
+    product = product_model.objects.filter(slug=PHOTO_PAGE, data__has_key=PHOTO_KEY).first()
+    if product:
+        photo = product.data.pop(PHOTO_KEY)
+        if not product.image:
+            product.image, product.compressed_image = photo["image"], photo["compressed_image"]
+        product.save()
+
+
 def correct_pages(apps, schema_editor):
     product_model = apps.get_model("core", "Product")
     apply_corrections(product_model, CORRECTIONS, BACKUP_KEY)
+    remove_photo(product_model)
     for product in product_model.objects.filter(slug__in=SENTENCES):
         text = new_text(product.slug, product.full_description)
         if text is None:
             print(f"\n  Skipped {product.slug}: the page changed after the correction was written.")
             continue
-        apply_corrections(product_model, {product.slug: {"expect": {}, "full_description": text}}, BACKUP_KEY)
+        fields = {"expect": {}, "full_description": text}
+        old, new = SHORT_ANSWERS.get(product.slug, (None, None))
+        if product.short_description == old:
+            fields["short_description"] = new
+        apply_corrections(product_model, {product.slug: fields}, BACKUP_KEY)
 
 
 def restore_pages(apps, schema_editor):
     product_model = apps.get_model("core", "Product")
+    restore_photo(product_model)
     restore_corrections(product_model, CORRECTIONS, BACKUP_KEY)
     for product in product_model.objects.filter(data__has_key=BACKUP_KEY, slug__in=SENTENCES):
-        text = new_text(product.slug, product.data[BACKUP_KEY]["full_description"])
-        restore_corrections(product_model, {product.slug: {"full_description": text}}, BACKUP_KEY)
+        backup = product.data[BACKUP_KEY]
+        fields = {"full_description": new_text(product.slug, backup["full_description"])}
+        if "short_description" in backup:
+            fields["short_description"] = SHORT_ANSWERS[product.slug][1]
+        restore_corrections(product_model, {product.slug: fields}, BACKUP_KEY)
 
 
 class Migration(migrations.Migration):

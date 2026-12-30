@@ -3,6 +3,7 @@ from importlib import import_module
 
 import pytest
 from django.apps import apps
+from django.urls import reverse
 
 from core.models import Product
 from core.templatetags.markdown_extras import markdown
@@ -52,6 +53,18 @@ def test_sentences_apply_and_reverse(slug):
 
 
 @pytest.mark.django_db
+def test_the_red_bull_short_answer_applies_and_reverses():
+    [(sentence, _)], (old, new) = migration.SENTENCES["red-bull"], migration.SHORT_ANSWERS["red-bull"]
+    product = Product.objects.create(slug="red-bull", short_description=old, full_description=sentence)
+    migration.correct_pages(apps, None)
+    product.refresh_from_db()
+    assert product.short_description == new and len(new) <= 160
+    migration.restore_pages(apps, None)
+    product.refresh_from_db()
+    assert (product.short_description, product.full_description, product.data) == (old, sentence, {})
+
+
+@pytest.mark.django_db
 def test_a_page_that_changed_is_left_alone():
     product = Product.objects.create(slug="red-bull", short_description="No.", full_description="Edited text")
     migration.correct_pages(apps, None)
@@ -72,6 +85,31 @@ def test_red_bull_pages_do_not_say_that_aspartame_is_an_ingredient(slug):
     assert "sweetened with [aspartame]" not in current
     assert "[sucralose](/sucralose)" in current
     assert "taurine" not in current
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("query", ["red bull zero", "Red Bull Total Zero", "is red bull total zero keto friendly?"])
+def test_red_bull_zero_is_found_by_both_names(client, query):
+    Product.objects.create(name="Red Bull Zero", slug="red-bull-total-zero", short_description="Yes.")
+    Product.objects.create(name="Red Bull", slug="red-bull", short_description="No.")
+    foods = client.get(reverse("search_products"), {"query": query}).json()
+    assert (foods[0]["slug"], foods[0]["match"]) == ("red-bull-total-zero", "exact")
+
+
+@pytest.mark.django_db
+def test_the_old_red_bull_photo_is_hidden_and_restored():
+    expect = dict(CORRECTIONS["red-bull-total-zero"]["expect"])
+    updated_at = expect.pop("updated_at")
+    photo = {"image": "a/red-bull-total-zero.jpg", "compressed_image": "b/compressed_red-bull-total-zero.jpg"}
+    product = Product.objects.create(slug="red-bull-total-zero", full_description="Old text", **photo, **expect)
+    Product.objects.filter(pk=product.pk).update(updated_at=updated_at)
+    migration.correct_pages(apps, None)
+    product.refresh_from_db()
+    assert not product.image and not product.compressed_image
+    migration.restore_pages(apps, None)
+    product.refresh_from_db()
+    assert (product.image.name, product.compressed_image.name) == tuple(photo.values())
+    assert product.data == {}
 
 
 def test_red_bull_zero_net_carbs():
