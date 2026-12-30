@@ -33,6 +33,7 @@ OTHER_NAMES = {
     "mangetout": "snow-peas",
     "pitaya": "dragon-fruit",
     "prawns": "shrimp",
+    "red bull total zero": "red-bull-total-zero",
     "rocket": "arugula",
     "speculoos": "biscoff-cookies",
     "spring onions": "scallions",

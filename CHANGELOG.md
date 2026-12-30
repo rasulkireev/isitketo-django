@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-30
+
+- Correct both sugar-free Red Bull pages: the current US recipes have no aspartame. Red Bull Sugarfree has sucralose and
+  Ace-K. Red Bull Zero has erythritol, sucralose and monk fruit, and replaces the older Total Zero on its page. Remove a
+  claim that taurine protects against high blood pressure and a suggestion to choose Red Bull if coffee makes you jittery.
+- Stop showing a photo of an old "zero carb" Total Zero can on the Red Bull Zero page, and find the page by either name.
+- Add label figures and a warning for people with PKU to seven diet sodas with aspartame: Canada Dry ginger ale, A&W and
+  Barq's root beer, Diet Dr Pepper, Sunkist, Fanta Zero and Mountain Dew Zero Sugar. The TaB page gets the warning too.
+  Cover Dr Pepper Zero Sugar and Diet Mountain Dew.
+- Stop calling sucralose a sugar alcohol on the Mountain Dew and 5-hour Energy pages.
+
 ## 2026-12-29
 
 - Add pages for five foods that readers typed into the food search and did not find: edamame, Marmite, Vegemite, Aperol
