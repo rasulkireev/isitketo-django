@@ -119,7 +119,7 @@ MOUNTAIN_DEW = soda(
     f"""
 ### Is Diet Mountain Dew keto?
 
-Yes. [Diet Mountain Dew]({OFF.format("0012000001345")}) lists less than 1 g of carbs per bottle. Its ingredients include a little concentrated orange juice. It has the same three sweeteners, so the PKU warning applies to it too.
+Yes. [Diet Mountain Dew]({OFF.format("0012000001345")}) lists less than 1 g of carbs in a single-serve bottle. Its ingredients include a little concentrated orange juice. It has the same three sweeteners, so the PKU warning applies to it too.
 """,
 ).replace(
     "and two shopping links.*",
