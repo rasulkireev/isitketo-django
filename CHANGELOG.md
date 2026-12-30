@@ -10,6 +10,13 @@
   Barq's root beer, Diet Dr Pepper, Sunkist, Fanta Zero and Mountain Dew Zero Sugar. The TaB page gets the warning too.
   Cover Dr Pepper Zero Sugar and Diet Mountain Dew.
 - Stop calling sucralose a sugar alcohol on the Mountain Dew and 5-hour Energy pages.
+- Correct the table on all eight mushroom pages: protein and fat were the wrong way round, so the pages said that morels
+  and shiitake are a source of fat. Add weights, cooked and dried figures, and FDA advice on raw morels and raw enoki.
+- Add a page for jam, including Bonne Maman Four Fruits Preserves, which a reader probably looked for in the food search
+  and did not find. Find it as "four fruits", "fruit preserves" and "jelly" too, and lima beans as "butter beans".
+- Add portions to the bean sprout, lima bean and fig pages, the producer's figures for six Jameson products, and sourced
+  figures to the Bombay Sapphire and dirty martini pages. Warn that raw sprouts can carry harmful bacteria.
+- Remove a suggestion that a martini helps you stay hydrated.
 
 ## 2026-12-29
 
