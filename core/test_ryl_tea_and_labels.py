@@ -114,12 +114,14 @@ def test_daikon_and_olive_tables_match_usda():
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("query", ["ryl", "ryl tea", "The ryl", "The ryl co.", "the ryl company", "is ryl tea keto"])
+@pytest.mark.parametrize("query", ["ryl", "ryl tea", "The ryl", "The ryl co.", "The ryl comp", "the ryl company", "is ryl tea keto"])
 def test_search_finds_ryl(client, query):
     for name, slug in [("Ryl Iced Tea", "ryl-iced-tea"), ("Green Tea", "green-tea"), ("Rye Bread", "rye-bread")]:
         Product.objects.create(name=name, slug=slug, short_description="Answer.", full_description="The rye.")
     foods = client.get(reverse("search_products"), {"query": query}).json()
     assert foods[0]["slug"] == "ryl-iced-tea"
+    if query in ("The ryl co.", "the ryl company"):
+        assert foods[0]["match"] == "exact"  # Enter opens the page.
 
 
 @pytest.mark.django_db

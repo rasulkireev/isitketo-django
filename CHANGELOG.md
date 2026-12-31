@@ -2,8 +2,8 @@
 
 ## 2026-12-31
 
-- Add a page for Ryl iced tea, which a reader typed into the food search as "The ryl co." and did not find. Ignore
-  "the", "co" and "company" in the search when nothing else matches.
+- Add a page for Ryl iced tea, which a reader typed into the food search as "The ryl co." and did not find. Find it by
+  the company name too.
 - Correct the Bang page: a recent can lists 2 g of carbs and no creatine. Replace lawsuits from 2019 that it described as
   current with the 2022 jury verdict and the 2023 sale to Monster, and a claim that caffeine can aid ketosis with what
   the study found.
