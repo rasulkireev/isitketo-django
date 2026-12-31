@@ -14,6 +14,9 @@ QUESTION = re.compile(
     r"^(?:is|are|can i (?:eat|have|drink))\s+(.+?)(?:\s+(?:on\s+)?keto(?:[\s-]+friendly)?)?\s*\?*$", re.I
 )
 
+# These words alone do not name a food, although other names contain them.
+COMPANY_WORDS = {"the", "co", "company"}
+
 # Other names for foods that have a page: "brinjal" used to find nothing.
 OTHER_NAMES = {
     "aubergine": "eggplant",
@@ -32,8 +35,8 @@ OTHER_NAMES = {
     "groundnuts": "peanuts",
     "hen of the woods": "maitake-mushrooms",
     "jelly": "jam",
-    "lotus biscoff": "biscoff-cookies",
     "lotus biscoff cookies": "biscoff-cookies",
+    "lotus biscoff": "biscoff-cookies",
     "lotus biscuits": "biscoff-cookies",
     "mangetout": "snow-peas",
     "pitaya": "dragon-fruit",
@@ -43,6 +46,8 @@ OTHER_NAMES = {
     "speculoos": "biscoff-cookies",
     "spring onions": "scallions",
     "swede": "rutabaga",
+    "the ryl co": "ryl-iced-tea",
+    "the ryl company": "ryl-iced-tea",
 }
 
 
@@ -115,7 +120,7 @@ def _match_names(typed, query, products):
         add(product["name"], product, False)
     pages = {product["slug"]: product for product in products}
     for other_name, slug in OTHER_NAMES.items():
-        if slug in pages:
+        if slug in pages and not COMPANY_WORDS.issuperset(typed):
             add(other_name, pages[slug], True)
     ranked.sort(key=lambda item: item[0])
     foods = {}
