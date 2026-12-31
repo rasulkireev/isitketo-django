@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-31
+
+- Add a page for Ryl iced tea, which a reader typed into the food search as "The ryl co." and did not find. Find it by
+  the company name too.
+- Correct the Bang page: a recent can lists 2 g of carbs and no creatine. Replace lawsuits from 2019 that it described as
+  current with the 2022 jury verdict and the 2023 sale to Monster, and a claim that caffeine can aid ketosis with what
+  the study found.
+- Correct the Crystal Light page, which said the mix has zero carbs. The label lists 3 g per serving.
+- Correct the Metamucil page, which said that no Metamucil powder fits keto. Compare five versions from their current US
+  labels, and add the label's warnings about choking and medicines.
+- Correct the Metamucil capsule page: five capsules have 2 g of carbs, not one. Stop saying on the psyllium husk page
+  that Metamucil is not keto.
+- Add the current label to both Extra gum pages. Add a warning for people with PKU to the four pages above that name
+  aspartame and to the gum page.
+- Correct the olive page, which said that green and black olives are nearly identical and help prevent heart disease.
+- Add cooked, dried and whole portions to the daikon page.
+
 ## 2026-12-30
 
 - Correct both sugar-free Red Bull pages: the current US recipes have no aspartame. Red Bull Sugarfree has sucralose and

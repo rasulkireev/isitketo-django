@@ -32,8 +32,8 @@ OTHER_NAMES = {
     "groundnuts": "peanuts",
     "hen of the woods": "maitake-mushrooms",
     "jelly": "jam",
-    "lotus biscoff": "biscoff-cookies",
     "lotus biscoff cookies": "biscoff-cookies",
+    "lotus biscoff": "biscoff-cookies",
     "lotus biscuits": "biscoff-cookies",
     "mangetout": "snow-peas",
     "pitaya": "dragon-fruit",
@@ -43,6 +43,8 @@ OTHER_NAMES = {
     "speculoos": "biscoff-cookies",
     "spring onions": "scallions",
     "swede": "rutabaga",
+    "the ryl co": "ryl-iced-tea",
+    "the ryl company": "ryl-iced-tea",
 }
 
 
