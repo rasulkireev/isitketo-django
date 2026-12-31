@@ -100,9 +100,9 @@ The labels list 0 g of fiber, so there is nothing to subtract. Keto diets often 
 
 The first ingredient is citric acid. US labels [work out carbs by subtraction]({ROUNDING}), so citric acid is included. The mix also has some maltodextrin, a starch-based carb that is not listed as sugar. The Lemon Iced Tea mix also lists corn syrup solids.
 
-### Which sweeteners are in Crystal Light Pink Lemonade?
+### Which sweeteners are in Crystal Light?
 
-[Aspartame](/aspartame) and [acesulfame potassium](/acesulfame-potassium). {PKU} Other Crystal Light products may use different sweeteners, so check the package.
+Pink Lemonade has [aspartame](/aspartame) and [acesulfame potassium](/acesulfame-potassium). The Lemon Iced Tea packets have aspartame too. {PKU} Other Crystal Light products may use different sweeteners, so check the package.
 
 ### What is lower in carbs?
 
@@ -165,7 +165,7 @@ The sugar alcohol is mostly sorbitol. We count half of it as carbs ([how to coun
 
 ### Can you chew too much of it?
 
-A lot of sorbitol can upset your stomach. US rules ask for [a warning about a laxative effect]({SORBITOL_LABEL}) on foods that could lead someone to eat 50 g of sorbitol in a day. A stick has about 2 g, but some people react to less.
+A lot of sorbitol can upset your stomach. US rules ask for [a warning about a laxative effect]({SORBITOL_LABEL}) on foods that could lead someone to eat 50 g of sorbitol in a day. A stick has about 2 g of all its sugar alcohols together, but some people react to less.
 
 ### Which gum has no aspartame?
 
@@ -192,7 +192,7 @@ OLIVES = f"""Olives are low in carbs and high in fat, so they fit keto well:
 |---|---|---|---|---|
 | [Green]({USDA.format(169096)}) | 10 olives, 27 g | 0.1 g | 4.1 g | 420 mg |
 | [Black (ripe), large]({USDA.format(169094)}) | 10 olives, 44 g | 2.0 g | 4.8 g | 323 mg |
-| [Black (ripe), jumbo]({USDA.format(169095)}) | 5 olives, 42 g | 1.3 g | 2.9 g | 305 mg |
+| [Black (ripe), jumbo]({USDA.format(169095)}) | 5 olives, 41.5 g | 1.3 g | 2.9 g | 305 mg |
 
 Net carbs are total carbs minus fiber. Keto diets often limit carbs to {KETO_LIMIT}.
 
@@ -342,7 +342,7 @@ SENTENCES = {
         ),
         (
             "Each capsule contains 2 g of total carbs, but this is entirely from fiber, so they are 0 g net carbs per pill.",
-            f"The [US label]({METAMUCIL.format('fiber-capsules/fiber-capsules-original')}) lists 2 g of total carbs for five capsules. All of it is fiber, so they have 0 g of net carbs (corrected December 31, 2026: this page used to say 2 g per capsule). Swallow them one at a time with plenty of liquid, because too little can cause choking, and take them two hours or more before or after medicines.",
+            f"The [US label]({METAMUCIL.format('fiber-capsules/fiber-capsules-original')}) lists 2 g of total carbs for five capsules. All of it is fiber, so they have 0 g of net carbs (corrected December 31, 2026: this page used to say 2 g per capsule). The directions say to sit or stand upright, swallow one capsule at a time and drink at least 8 fl oz of liquid with each dose, because too little can cause choking. Do not take them if you have trouble swallowing. Take them two hours or more before or after medicines.",
         ),
     ],
 }

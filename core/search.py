@@ -14,6 +14,9 @@ QUESTION = re.compile(
     r"^(?:is|are|can i (?:eat|have|drink))\s+(.+?)(?:\s+(?:on\s+)?keto(?:[\s-]+friendly)?)?\s*\?*$", re.I
 )
 
+# Left out when nothing matches: "The Ryl Co." is Ryl.
+COMPANY_WORDS = {"the", "co", "company"}
+
 # Other names for foods that have a page: "brinjal" used to find nothing.
 OTHER_NAMES = {
     "aubergine": "eggplant",
@@ -43,8 +46,6 @@ OTHER_NAMES = {
     "speculoos": "biscoff-cookies",
     "spring onions": "scallions",
     "swede": "rutabaga",
-    "the ryl co": "ryl-iced-tea",
-    "the ryl company": "ryl-iced-tea",
 }
 
 
@@ -163,6 +164,12 @@ def search_foods(queryset, query):
     foods = _match_names(typed, query, products)
     if foods:
         return foods
+
+    brand = [word for word in typed if word not in COMPANY_WORDS]
+    if brand and brand != typed:
+        foods = _match_names(brand, " ".join(brand), products)
+        if foods:
+            return foods
 
     fixed = _fix_typos(typed, products)
     if fixed != typed:

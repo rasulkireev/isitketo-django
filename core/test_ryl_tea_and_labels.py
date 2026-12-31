@@ -108,7 +108,7 @@ def test_daikon_and_olive_tables_match_usda():
         assert float(cells[2][:-2]) == pytest.approx(net(record, grams), abs=0.051), line
         if len(cells) > 3:
             assert float(cells[3][:-2]) == pytest.approx(USDA[record][2] * grams / 100, abs=0.051), line
-            assert float(cells[4][:-3]) == pytest.approx(USDA[record][3] * grams / 100, abs=4), line
+            assert float(cells[4][:-3]) == pytest.approx(USDA[record][3] * grams / 100, abs=0.51), line
         checked += 1
     assert checked == 7
 
@@ -120,3 +120,10 @@ def test_search_finds_ryl(client, query):
         Product.objects.create(name=name, slug=slug, short_description="Answer.", full_description="The rye.")
     foods = client.get(reverse("search_products"), {"query": query}).json()
     assert foods[0]["slug"] == "ryl-iced-tea"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("query", ["company", "the company", "the co"])
+def test_general_words_do_not_find_ryl(client, query):
+    Product.objects.create(name="Ryl Iced Tea", slug="ryl-iced-tea", short_description="Answer.")
+    assert client.get(reverse("search_products"), {"query": query}).json() == []
