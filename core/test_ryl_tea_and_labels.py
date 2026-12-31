@@ -129,3 +129,17 @@ def test_search_finds_ryl(client, query):
 def test_general_words_do_not_find_ryl(client, query):
     Product.objects.create(name="Ryl Iced Tea", slug="ryl-iced-tea", short_description="Answer.")
     assert client.get(reverse("search_products"), {"query": query}).json() == []
+
+
+@pytest.mark.django_db
+def test_metamucil_table_shows_net_carbs_first():
+    reorder = import_module("core.migrations.0021_net_carbs_first_in_metamucil_table")
+    before = BODIES["metamucil"]
+    product = Product.objects.create(slug="metamucil", short_description="Yes.", full_description=before)
+    reorder.net_carbs_first(apps, None)
+    product.refresh_from_db()
+    rows = re.findall(r"\| (\d+) g \| (\d+) g \| (\d+) g \|$", product.full_description, re.M)
+    assert len(rows) == 9 and all(int(net_) == int(carbs) - int(fiber) for net_, carbs, fiber in rows)
+    reorder.net_carbs_last(apps, None)
+    product.refresh_from_db()
+    assert product.full_description == before

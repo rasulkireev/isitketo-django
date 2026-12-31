@@ -10,6 +10,7 @@
 - Correct the Crystal Light page, which said the mix has zero carbs. The label lists 3 g per serving.
 - Correct the Metamucil page, which said that no Metamucil powder fits keto. Compare five versions from their current US
   labels, and add the label's warnings about choking and medicines.
+- Show net carbs next to the serving in the Metamucil table, because phones cut off the last column.
 - Correct the Metamucil capsule page: five capsules have 2 g of carbs, not one. Stop saying on the psyllium husk page
   that Metamucil is not keto.
 - Add the current label to both Extra gum pages. Add a warning for people with PKU to the four pages above that name
