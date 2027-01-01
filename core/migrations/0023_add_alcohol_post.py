@@ -85,7 +85,7 @@ Keto diets often limit carbs to [20 to 50 g a day]({PUBMED.format(29763005)}). T
 
 The figures are USDA averages, and brands differ. Two regular beers, margaritas or ciders use up a 20 g day. Two light beers use more than half of it.
 
-Low carb does not mean low alcohol. A light beer has about 80% of the alcohol of a regular beer, and a shot of vodka has as much as a regular beer. Hard seltzers vary a lot. Ours is a can of about 4% alcohol by volume, and only 8 to 10 fl oz of a 7% one [counts as a full drink]({STANDARD_DRINK}).
+Low carb does not mean low alcohol. A light beer has about 80% of the alcohol of a regular beer, and a shot of vodka has as much as a regular beer. Hard seltzers vary a lot. Ours is a can of about 4% alcohol by volume. A can at 7% is about 1.4 drinks. The spirits row is for 80 proof (40%), so a stronger shot is more than one drink.
 
 ## Watch the pour and the mixer
 
@@ -113,9 +113,9 @@ Alcohol also has calories, about 7 per gram. A shot of vodka has 97, and a glass
 
 Yes. Do not drink on an empty stomach, and do not count on a low-carb meal to protect you fully. In a [1976 study]({PUBMED.format(1245714)}), 11 adults ate a low-carb diet for two days. On the third day they had a low-carb breakfast and then a 1.5 oz whiskey every hour from 9:30 to 12:30. Blood sugar fell below 50 mg/dL in three of them. That is very low. The summary we read mentions no comparison group on normal food.
 
-While your liver breaks down alcohol, it [releases less sugar]({DIABETES}), and the risk lasts for hours after the last drink. Low blood sugar can look like being drunk: confusion, shaking, sweating and tiredness. Someone who passes out needs emergency help.
+While your liver breaks down alcohol, it [releases less sugar]({DIABETES}), and the risk lasts for hours after the last drink. Low blood sugar can look like being drunk: confusion, shaking, sweating and tiredness. If someone passes out, call for emergency help and do not put food or drink in their mouth.
 
-If you have diabetes, MedlinePlus says to [carry glucose tablets]({DIABETES}) and to check your blood sugar before, during and for up to 24 hours after drinking. Treat low blood sugar with sugar, even on keto.
+If you have diabetes, MedlinePlus says to [carry glucose tablets]({DIABETES}) and to check your blood sugar before, during and for up to 24 hours after drinking. If you are awake and can swallow, treat low blood sugar with sugar, even on keto.
 
 ## Will you get drunk faster on keto?
 
@@ -130,7 +130,7 @@ The [US dietary guidelines for 2025 to 2030](https://www.realfood.gov/documents/
 If you have diabetes, ask your care team first:
 
 - **Insulin and some other diabetes medicines** can cause [seriously low blood sugar]({DIABETES}) when you drink.
-- **SGLT2 inhibitors**, such as dapagliflozin and empagliflozin, can rarely cause ketoacidosis, a dangerous build-up of ketones, a type of acid, in the blood. Low-carb diets and heavy drinking are [both known triggers]({PUBMED.format(28003053)}). It can happen without very high blood sugar. Ask before you start keto, not only before you drink.
+- **SGLT2 inhibitors**, such as dapagliflozin and empagliflozin, can rarely cause ketoacidosis, a dangerous build-up of ketones, a type of acid, in the blood. Low-carb diets and heavy drinking are [both known triggers]({PUBMED.format(28003053)}). It can happen without very high blood sugar. These medicines are also used for [heart failure and kidney disease](https://medlineplus.gov/druginfo/meds/a614015.html). Whatever you take them for, ask before you start keto, not only before you drink.
 
 In the UK, the NHS advises [no more than 14 units a week](https://www.nhs.uk/live-well/alcohol-advice/calculating-alcohol-units/), spread over three or more days. That is about eight US drinks in a week.
 
@@ -166,7 +166,7 @@ Flavored vodkas differ. Some have only flavoring, and others have added sugar, s
 
 ### How much fits?
 
-Carbs are not the limit here, alcohol is. The CDC says to stop at [one drink in a day for women and two for men]({CDC}), and that even moderate drinking may raise your risk of death and chronic disease, compared with not drinking. One drink is a 1.5 fl oz shot. Alcohol also slows fat burning for some hours, and drinking without food can cause low blood sugar. See {HOW_MUCH}.
+Carbs are not the limit here, alcohol is. The CDC says to stop at [one drink in a day for women and two for men]({CDC}), and that even moderate drinking may raise your risk of death and chronic disease, compared with not drinking. One drink is a 1.5 fl oz shot at 80 proof. Alcohol also slows fat burning for some hours, and drinking without food can cause low blood sugar. See {HOW_MUCH}.
 
 *Correction, January 1, 2027: this page used to say that vodka will not kick you out of ketosis. We found no study that tested this in people on a keto diet. We also replaced the figures with USDA's and added mixers.*
 """  # noqa: E501
@@ -230,9 +230,7 @@ CLAIMS_CHANGED = "we corrected what this page says about ketosis, blood sugar or
 UNTESTED = (
     "Alcohol slows fat burning for some hours. Its effect on ketosis in people on a keto diet has not been well tested."
 )
-ONE_DRINK = (
-    f"One drink is 1.5 fl oz (45 ml). The CDC says to stop at [one drink in a day for women and two for men]({CDC})."
-)
+ONE_DRINK = f"One drink is 1.5 fl oz (45 ml) at 80 proof. The CDC says to stop at [one drink in a day for women and two for men]({CDC})."
 HEALTH = (
     "Do not drink alcohol for your health. The CDC says that "
     f"[even moderate drinking may raise your risk]({CDC}) of death and chronic disease, compared with not drinking."
