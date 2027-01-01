@@ -119,7 +119,7 @@ If you have diabetes, MedlinePlus says to [carry glucose tablets]({DIABETES}) an
 
 ## Will you get drunk faster on keto?
 
-Many people say so, but we found no good study in people. In a [2026 study]({PUBMED.format(41862734)}), rats on a ketogenic diet had higher blood alcohol than rats on normal food after the same exposure. That does not prove the same for you. Assume that your old limit may be too high, and do not drive.
+Maybe. We found no study that tested this in people on a keto diet. In a [2026 study]({PUBMED.format(41862734)}), rats on a ketogenic diet had higher blood alcohol than rats on normal food after the same exposure. That does not prove the same for you. Assume that your old limit may be too high, and do not drive.
 
 Keto may also affect a breath test. In a [2007 report]({PUBMED.format(16894360)}), a man who never drank could not start his car because its alcohol lock gave a false reading. He was on a very low calorie diet that raised his ketones.
 
