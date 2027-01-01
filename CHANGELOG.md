@@ -1,5 +1,20 @@
 # Changelog
 
+## 2027-01-01
+
+- Compare seven current US labels on the peanut butter page, which readers opened from the food search. Remove a link to
+  a page that does not exist, and stop recommending Peanut Butter Americano: its figure could not be confirmed and its
+  old web address now leads to an unrelated site.
+- Add cooked portions to the potato page, and single, dried and canned apricots to the apricot page. Lower the potato
+  rating by one and raise the apricot rating by one to match.
+- Correct the bitter melon page: a cup of raw pieces has 0.8 g of net carbs, not 2.8 g. Add cautions from MedlinePlus
+  about diabetes medicines, pregnancy, breastfeeding, G6PD deficiency and surgery. Find the page as "bitter gourd" and "karela".
+- Add portions or label figures to the banana, bok choy, almond milk and Colby Jack pages. Find bok choy as "pak choi".
+- Say on the Crown Royal page that the producer publishes no carbs for the flavored bottles, and that the canned
+  lemonade sold in Quebec has about 14 g of sugar.
+- Remove claims that caffeine helps with fat loss from five drink pages. The study that two of them cited was done on
+  rats. Coffee is keto because it has almost no carbs, not because it increases ketones.
+
 ## 2026-12-31
 
 - Add a page for Ryl iced tea, which a reader typed into the food search as "The ryl co." and did not find. Find it by
