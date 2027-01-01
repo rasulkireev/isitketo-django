@@ -1,4 +1,4 @@
-"""Publish "How Much Alcohol Can You Drink on Keto?" and correct nine vodka, rum, beer, seltzer and wine pages.
+"""Publish "How Much Alcohol Can You Drink on Keto?" and correct 13 pages about alcoholic drinks.
 
 Sources, all read on 2027-01-01:
 - Carbs, alcohol and weights: USDA FoodData Central, SR Legacy and FNDDS 2021-2023. The IDs are in DRINKS and MIXERS below.
@@ -9,6 +9,7 @@ Sources, all read on 2027-01-01:
 - Wine on a ketogenic diet: Perez-Guisado 2008 (PMID 18950537), 31 of 40 people analyzed, no control group.
 - Blood sugar: McLaughlan 1976 (PMID 1245714), 11 adults. Low blood sugar after drinking: MedlinePlus 000968.
 - Blood alcohol in rats on a ketogenic diet: Elvig 2026 (PMID 41862734). Ignition interlock: Jones 2007 (PMID 16894360).
+- Alcoholic ketoacidosis: MedlinePlus 000323.
 - SGLT2 inhibitors: Goldenberg 2016 (PMID 28003053).
 - The page corrections use the figures already on each page, except vodka and rose wine, which use USDA records.
 """
@@ -34,7 +35,7 @@ DRINKS = [
     ("[Vodka](/vodka), [gin](/gin), [rum](/rum) or [whiskey](/whiskey)", "1.5 fl oz", 42, 0, 33.4, 174815),
     ("Hard seltzer", "12 fl oz", 360, 0.55, 3.2, 2710622),
     ("Low-carb light beer", "12 fl oz", 354, 0.73, 3.3, 169575),
-    ("Dry sparkling wine, like [Brut Champagne](/champagne)", "5 fl oz", 150, 2.31, 9.5, 2710687),
+    ("Sparkling wine, such as [Champagne](/champagne)", "5 fl oz", 150, 2.31, 9.5, 2710687),
     ("[Red](/red-table-wine) or [white](/white-table-wine) wine", "5 fl oz", 147, 2.61, 10.6, 173190),
     ("[Rosé](/rose-wine)", "5 fl oz", 151.5, 3.8, 9.6, 171908),
     ("[Light beer](/light-beer)", "12 fl oz", 354, 1.64, 3.1, 168749),
@@ -70,7 +71,9 @@ MIXER_ROWS = "\n".join(
     f"| {name} | [{grams(weight, carbs):.0f} g]({USDA.format(fdc_id)}) |" for name, weight, carbs, fdc_id in MIXERS
 )
 
-CONTENT = f"""Keto does not raise the normal limit. If you drink, the CDC says to stop at [one drink in a day for women and two for men]({CDC}), and less is better. Plain spirits have 0 g of carbs, so they fit a keto carb limit. A glass of dry wine has about 4 g. With these drinks you reach the alcohol limit long before the carb limit.
+CONTENT = f"""Keto does not raise the normal limit. If you drink, the CDC says to stop at [one drink in a day for women and two for men]({CDC}), and less is better. Plain spirits have 0 g of carbs, so they fit a keto carb limit. A glass of dry wine has about 4 g. With these drinks you usually reach the alcohol limit before the carb limit.
+
+Some people should not drink at all, and they are listed at the end. If you have diabetes, ask your care team first. If you do not drink now, keto is no reason to start.
 
 ## How many carbs are in one drink, and in two?
 
@@ -82,11 +85,11 @@ Keto diets often limit carbs to [20 to 50 g a day]({PUBMED.format(29763005)}). T
 
 The figures are USDA averages, and brands differ. Two regular beers, margaritas or ciders use up a 20 g day. Two light beers use more than half of it.
 
-Low carb does not mean low alcohol. A light beer has about 80% of the alcohol of a regular beer, and a shot of vodka has as much as a regular beer.
+Low carb does not mean low alcohol. A light beer has about 80% of the alcohol of a regular beer, and a shot of vodka has as much as a regular beer. Hard seltzers vary a lot. Ours is a can of about 4% alcohol by volume, and only 8 to 10 fl oz of a 7% one [counts as a full drink]({STANDARD_DRINK}).
 
 ## Watch the pour and the mixer
 
-These figures only work for the amounts shown. An 8 fl oz pour of red wine counts as 1.8 drinks and has 6.1 g of carbs. A 750 ml bottle holds five glasses, with about 19 g of carbs in total. It may fit a carb limit, but it is five drinks.
+These figures only work for the amounts shown. An 8 fl oz pour of red wine counts as 1.8 drinks and has 6.1 g of carbs. A 750 ml bottle holds five glasses, with about 19 g of carbs in total. It may fit a carb limit, but it is more than five US drinks.
 
 Mixers can add more carbs than the alcohol does. This is what 6 fl oz adds:
 
@@ -101,16 +104,18 @@ Tonic water is not the same as soda water. Regular tonic is sweetened. Zero-suga
 It can slow fat burning for some hours, but we found no study that measured ketones in people on a keto diet before and after a drink. We searched PubMed on January 1, 2027. The closest evidence:
 
 - **Fat burning drops.** After 24 g of alcohol, a little under two US drinks, eight healthy men [burned 73% less fat]({PUBMED.format(10539756)}). In another study, eight men had about seven drinks' worth over a day, and their [fat burning fell by about a third]({PUBMED.format(1545851)}). The drop came during the hours when they drank and processed the alcohol, not overnight.
-- **Ketones can go either way.** When alcohol was given into a vein to men who had fasted, their livers [turned a smaller share of fat into ketones]({PUBMED.format(176179)}). But when volunteers got nearly half of their calories from alcohol, their fasting ketones [rose about 30-fold after a week or so]({PUBMED.format(5456793)}). So a high ketone reading after heavy drinking is not a sign that your diet is working.
-- **Wine did not prevent weight loss in one small study.** People with obesity ate a ketogenic diet [with 200 to 400 ml of red wine a day]({PUBMED.format(18950537)}) for 12 weeks. The 31 who were analyzed lost 14 kg on average. There was no group without wine, and nine others were left out, so it does not show that wine is harmless or helpful. The top of that range is also above the US limit.
+- **Ketones can go either way.** When alcohol was given into a vein to men who had fasted, their livers [turned a smaller share of fat into ketones]({PUBMED.format(176179)}). But when volunteers got nearly half of their calories from alcohol, their fasting ketones [rose about 30-fold after a week or so]({PUBMED.format(5456793)}). This did not happen when the diet was very low in fat. So a high ketone reading after heavy drinking is not a sign that your diet is working. Very heavy drinking can cause [alcoholic ketoacidosis](https://medlineplus.gov/ency/article/000323.htm), which usually needs hospital care. Get emergency help for vomiting, stomach pain, confusion or fast, deep breathing.
+- **Wine did not prevent weight loss in one small study.** People with obesity ate a ketogenic diet [with 200 to 400 ml of red wine a day]({PUBMED.format(18950537)}) for 12 weeks. The 31 who were analyzed lost 14 kg on average. There was no group without wine, and nine others were left out, so it does not show that wine is harmless or helpful. That much wine is about 1.5 to 3 US drinks a day, which is over the CDC limit for women, and at the top also for men.
 
 Alcohol also has calories, about 7 per gram. A shot of vodka has 97, and a glass of red wine has 125.
 
 ## Can low blood sugar be a problem?
 
-Yes, and this is a good reason to eat when you drink. In a [1976 study]({PUBMED.format(1245714)}), 11 adults ate a low-carb diet for two days. On the third day they had a low-carb breakfast and then a 1.5 oz whiskey every hour from 9:30 to 12:30. Blood sugar fell below 50 mg/dL in three of them. That is very low.
+Yes. Do not drink on an empty stomach, and do not count on a low-carb meal to protect you fully. In a [1976 study]({PUBMED.format(1245714)}), 11 adults ate a low-carb diet for two days. On the third day they had a low-carb breakfast and then a 1.5 oz whiskey every hour from 9:30 to 12:30. Blood sugar fell below 50 mg/dL in three of them. That is very low. The summary we read mentions no comparison group on normal food.
 
-Your liver [stops releasing sugar while it breaks down alcohol]({DIABETES}), and the risk lasts for hours after the last drink. Low blood sugar can look like being drunk: confusion, shaking, sweating and tiredness. Someone who passes out needs emergency help.
+While your liver breaks down alcohol, it [releases less sugar]({DIABETES}), and the risk lasts for hours after the last drink. Low blood sugar can look like being drunk: confusion, shaking, sweating and tiredness. Someone who passes out needs emergency help.
+
+If you have diabetes, MedlinePlus says to [carry glucose tablets]({DIABETES}) and to check your blood sugar before, during and for up to 24 hours after drinking. Treat low blood sugar with sugar, even on keto.
 
 ## Will you get drunk faster on keto?
 
@@ -125,7 +130,7 @@ The [US dietary guidelines for 2025 to 2030](https://www.realfood.gov/documents/
 If you have diabetes, ask your care team first:
 
 - **Insulin and some other diabetes medicines** can cause [seriously low blood sugar]({DIABETES}) when you drink.
-- **SGLT2 inhibitors**, such as dapagliflozin and empagliflozin, can rarely cause ketoacidosis, a dangerous build-up of acid in the blood. Low-carb diets and heavy drinking are [both known triggers]({PUBMED.format(28003053)}).
+- **SGLT2 inhibitors**, such as dapagliflozin and empagliflozin, can rarely cause ketoacidosis, a dangerous build-up of ketones, a type of acid, in the blood. Low-carb diets and heavy drinking are [both known triggers]({PUBMED.format(28003053)}). It can happen without very high blood sugar. Ask before you start keto, not only before you drink.
 
 In the UK, the NHS advises [no more than 14 units a week](https://www.nhs.uk/live-well/alcohol-advice/calculating-alcohol-units/), spread over three or more days. That is about eight US drinks in a week.
 
@@ -183,8 +188,15 @@ CORRECTIONS = {
     },
 }
 
-# These short answers did not match the figures on their own page.
+# Most of these short answers did not match the figures on their own page. Gin, whiskey and rum made claims about blood sugar
+# or ketosis that the evidence does not support.
 SHORT_ANSWERS = {
+    "gin": "Plain gin fits keto. It has 0 g of carbs in a 1.5 fl oz shot. Regular tonic and other sweet mixers add sugar.",
+    "whiskey": (
+        "Plain whiskey fits keto. It has almost no carbs in a shot. "
+        "Sweet mixers add sugar, and drinking without food can cause low blood sugar."
+    ),
+    "rum": "Plain rum fits keto. It has 0 g of carbs in a 1.5 fl oz shot. Cola, juice and other sweet mixers add sugar.",
     "superior-rum-by-bacardi": (
         "Bacardi Superior fits keto. Plain white rum has 0 g of carbs in a shot. Cola, juice and other sweet mixers add sugar."
     ),
@@ -210,37 +222,125 @@ SHORT_ANSWERS = {
     ),
 }  # fmt: skip
 
-NOTE = (
-    "\n\n*Correction, January 1, 2027: the short answer at the top of this page did not match the figures here. "
-    f"Now it does. See also {HOW_MUCH}.*\n"
+CLAIMS_ONLY = {"gin", "whiskey", "rum", "red-table-wine", "white-table-wine"}
+NOTE = "\n\n*Correction, January 1, 2027: {} See also {}.*\n"
+FIGURES_CHANGED = "the short answer at the top of this page did not match the figures here. Now it does."
+CLAIMS_CHANGED = "we corrected what this page says about ketosis, blood sugar or serving size."
+
+UNTESTED = (
+    "Alcohol slows fat burning for some hours. Its effect on ketosis in people on a keto diet has not been well tested."
+)
+ONE_DRINK = (
+    f"One drink is 1.5 fl oz (45 ml). The CDC says to stop at [one drink in a day for women and two for men]({CDC})."
+)
+HEALTH = (
+    "Do not drink alcohol for your health. The CDC says that "
+    f"[even moderate drinking may raise your risk]({CDC}) of death and chronic disease, compared with not drinking."
 )
 
-# One sentence on each page is replaced as well: (old text, new text).
+# Sentences to replace on each page: [(old text, new text), ...].
 SENTENCES = {
-    "vodka-soda-by-high-noon": (
-        "The absence of sugar and artificial sweeteners is also advantageous.",
-        "Our record does not show how much of the carbs is sugar, so check the can.",
-    ),
-    "white-table-wine": (
-        "limit intake to 1-2 oz (30-60ml) occasionally, and factor it into your daily carb limit.",
-        f"measure a 5 fl oz glass and count its 3.8 g of carbs (corrected January 1, 2027). See {HOW_MUCH}.",
-    ),
-}
+    "gin": [
+        ("making it an excellent choice for maintaining ketosis.", "so it does not use up your carb limit."),
+        (
+            "The main benefit for keto dieters is the ability to socialize and consume alcohol without breaking ketosis.",
+            UNTESTED,
+        ),
+        (
+            "A suggested serving is 1-2 jiggers (42-84g) mixed with keto-friendly mixers like soda water or on the rocks.",
+            f"{ONE_DRINK} Soda water and zero-sugar tonic add little or no carbs.",
+        ),
+    ],
+    "whiskey": [
+        (
+            "It won't significantly impact blood sugar levels or ketosis when consumed in moderation.",
+            f"It adds almost no carbs, but alcohol can [lower blood sugar]({DIABETES}). {UNTESTED}",
+        ),
+        (
+            "A suggested serving is 1-2 fl oz, ideally as an occasional treat rather than a regular part of the diet.",
+            ONE_DRINK,
+        ),
+    ],
+    "rum": [
+        (
+            "However, it's crucial to remember that alcohol consumption can temporarily halt ketosis as the body prioritizes "
+            "metabolizing alcohol over fat.",
+            UNTESTED,
+        ),
+        ("A suggested serving size is 1-2 fl oz, consumed occasionally and in moderation.", ONE_DRINK),
+    ],
+    "red-table-wine": [
+        (
+            "However, it's important to note that alcohol consumption can temporarily halt ketosis as the body prioritizes "
+            "metabolizing alcohol over fat.",
+            UNTESTED,
+        ),
+    ],
+    "white-table-wine": [
+        ("Drawbacks: Alcohol can hinder ketosis and fat burning.", f"Drawbacks: {UNTESTED}"),
+        (
+            "limit intake to 1-2 oz (30-60ml) occasionally, and factor it into your daily carb limit.",
+            "measure a 5 fl oz glass and count its 3.8 g of carbs.",
+        ),
+    ],
+    "rose-wine": [
+        (
+            "73 calories, primarily from carbohydrates (4.24g) with minimal protein (0.25g) and no fat.",
+            "73 calories, mostly from alcohol, with 4.24g of carbohydrates, 0.25g of protein and no fat.",
+        ),
+        ("Alcohol can temporarily halt ketosis as the body prioritizes metabolizing alcohol over fat.", UNTESTED),
+        (
+            "It's best consumed with a low-carb meal to mitigate blood sugar spikes.",
+            f"Do not drink it on an empty stomach, because alcohol can cause [low blood sugar]({DIABETES}).",
+        ),
+    ],
+    "petite-sirah-wine": [("Alcohol can also hinder ketosis and fat burning temporarily.", UNTESTED)],
+    "superior-rum-by-bacardi": [
+        (
+            "It won't directly impact blood sugar levels or kick you out of ketosis.",
+            f"It adds no carbs, but alcohol can [lower blood sugar]({DIABETES}).",
+        ),
+        (
+            "However, alcohol consumption can temporarily pause ketone production as the body prioritizes metabolizing alcohol.",
+            UNTESTED,
+        ),
+        (
+            "A suggested serving size would be 1-2 oz (30-60 ml) occasionally, as part of a well-planned keto meal.",
+            ONE_DRINK,
+        ),
+    ],
+    "vodka-soda-by-high-noon": [
+        (
+            "The absence of sugar and artificial sweeteners is also advantageous.",
+            "Our record does not show how much of the carbs is sugar, so check the can.",
+        ),
+        (
+            "However, it's important to note that alcohol consumption can temporarily halt ketone production as the body "
+            "prioritizes metabolizing alcohol.",
+            UNTESTED,
+        ),
+        ("While not nutritionally dense, the carbonated water content may aid hydration.", HEALTH),
+        ("However, as with all alcoholic beverages, moderation is key for overall health and maintaining ketosis.", ""),
+        ("(Word count: 249)", ""),
+    ],
+    "budweiser-light-beer-by-anheuser-busch": [
+        ("Alcohol can temporarily halt ketosis as the body prioritizes metabolizing alcohol over fat.", UNTESTED),
+    ],
+}  # fmt: skip
 
 
 def text_edits(product):
-    """Return the new fields for a page that keeps most of its text, or None if the old sentence is gone."""
+    """Return the new fields for a page that keeps most of its text, or None if an old sentence is gone."""
     body = product.full_description
     new = {}
-    if product.slug in SENTENCES:
-        old, replacement = SENTENCES[product.slug]
+    for old, replacement in SENTENCES.get(product.slug, []):
         if old not in body:
             return None
         body = body.replace(old, replacement)
     if product.slug in SHORT_ANSWERS:
         new["short_description"] = SHORT_ANSWERS[product.slug]
-        body = body.rstrip() + NOTE
-    return {**new, "full_description": body}
+    changed = CLAIMS_CHANGED if product.slug in CLAIMS_ONLY else FIGURES_CHANGED
+    return {**new, "full_description": body.rstrip() + NOTE.format(changed, HOW_MUCH)}
 
 
 def correct_text(product_model):

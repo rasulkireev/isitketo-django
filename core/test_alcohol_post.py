@@ -50,8 +50,9 @@ def test_vodka_correction_applies_and_reverses():
 @pytest.mark.django_db
 @pytest.mark.parametrize("slug", sorted({*migration.SHORT_ANSWERS, *migration.SENTENCES}))
 def test_text_edit_keeps_the_other_text_runs_once_and_reverses(slug):
-    old, new = migration.SENTENCES.get(slug, ("Middle.", "Middle."))
-    body = f"Before. {old} After.\n"
+    pairs = migration.SENTENCES.get(slug, [])
+    body = "Before. " + " ".join(old for old, _ in pairs) + " After.\n"
+    edited = "Before. " + " ".join(new for _, new in pairs) + " After."
     food = Product.objects.create(
         slug=slug, name=slug, rating=2, short_description="Old", full_description=body, data={}
     )
@@ -59,7 +60,7 @@ def test_text_edit_keeps_the_other_text_runs_once_and_reverses(slug):
     migration.publish(apps, None)
     migration.publish(apps, None)
     food.refresh_from_db()
-    assert food.full_description.startswith(f"Before. {new} After.")
+    assert food.full_description.startswith(edited)
     assert food.full_description.count(migration.POST_LINK) == 1
     assert food.short_description == migration.SHORT_ANSWERS.get(slug, "Old")
     assert len(food.short_description) <= 160
