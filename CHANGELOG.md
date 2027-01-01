@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Copyright year
+
+- Show the current year automatically in the site footer.
+
 ## 2027-01-01
 
 - Add a post that answers how much alcohol you can drink on keto, with the carbs in one and two servings of 12 drinks from
