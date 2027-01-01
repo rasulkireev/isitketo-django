@@ -329,6 +329,23 @@ SENTENCES = {
 }  # fmt: skip
 
 
+# The live pages when these edits were written. A page that changed later is left alone.
+UPDATED_AT = {
+    "gin": utc(2026, 12, 27, 0, 9, 24, 150297),
+    "whiskey": utc(2026, 12, 27, 0, 9, 24, 301560),
+    "rum": utc(2026, 12, 27, 0, 9, 24, 324009),
+    "red-table-wine": utc(2026, 12, 27, 0, 20, 19, 410738),
+    "white-table-wine": utc(2026, 12, 28, 0, 10, 43, 92537),
+    "rose-wine": utc(2026, 12, 27, 0, 9, 24, 83098),
+    "petite-sirah-wine": utc(2026, 12, 27, 0, 9, 24, 196244),
+    "light-beer": utc(2026, 12, 27, 0, 9, 24, 92587),
+    "superior-rum-by-bacardi": utc(2026, 12, 27, 0, 9, 24, 294172),
+    "vodka-soda-by-high-noon": utc(2024, 9, 26, 8, 30, 7, 49352),
+    "budweiser-light-beer-by-anheuser-busch": utc(2024, 9, 26, 8, 43, 23, 783558),
+    "ultra-light-beer-by-michelob": utc(2026, 12, 27, 0, 9, 24, 96833),
+}
+
+
 def text_edits(product):
     """Return the new fields for a page that keeps most of its text, or None if an old sentence is gone."""
     body = product.full_description
@@ -344,18 +361,19 @@ def text_edits(product):
 
 
 def correct_text(product_model):
-    for product in product_model.objects.filter(slug__in={*SHORT_ANSWERS, *SENTENCES}):
+    for product in product_model.objects.filter(slug__in=UPDATED_AT):
         if BACKUP_KEY in (product.data or {}):
             continue
         new = text_edits(product)
         if new is None:
             print(f"\n  Skipped {product.slug}: the sentence is not on the page.")
             continue
-        apply_corrections(product_model, {product.slug: {"expect": {}, **new}}, BACKUP_KEY)
+        expect = {"updated_at": UPDATED_AT[product.slug], "full_description": product.full_description}
+        apply_corrections(product_model, {product.slug: {"expect": expect, **new}}, BACKUP_KEY)
 
 
 def restore_text(product_model):
-    for product in product_model.objects.filter(slug__in={*SHORT_ANSWERS, *SENTENCES}):
+    for product in product_model.objects.filter(slug__in=UPDATED_AT):
         backup = (product.data or {}).get(BACKUP_KEY)
         if backup:
             before = product_model(slug=product.slug, **backup)

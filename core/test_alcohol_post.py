@@ -48,7 +48,7 @@ def test_vodka_correction_applies_and_reverses():
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("slug", sorted({*migration.SHORT_ANSWERS, *migration.SENTENCES}))
+@pytest.mark.parametrize("slug", migration.UPDATED_AT)
 def test_text_edit_keeps_the_other_text_runs_once_and_reverses(slug):
     pairs = migration.SENTENCES.get(slug, [])
     body = "Before. " + " ".join(old for old, _ in pairs) + " After.\n"
@@ -56,6 +56,7 @@ def test_text_edit_keeps_the_other_text_runs_once_and_reverses(slug):
     food = Product.objects.create(
         slug=slug, name=slug, rating=2, short_description="Old", full_description=body, data={}
     )
+    Product.objects.filter(pk=food.pk).update(updated_at=migration.UPDATED_AT[slug])
 
     migration.publish(apps, None)
     migration.publish(apps, None)
@@ -78,6 +79,20 @@ def test_page_without_the_old_sentence_is_left_alone():
     assert (food.full_description, food.data) == ("New text", {})
 
 
+def test_every_edited_page_has_its_live_date():
+    assert set(migration.UPDATED_AT) == {*migration.SHORT_ANSWERS, *migration.SENTENCES}
+
+
+@pytest.mark.django_db
+def test_page_that_changed_later_is_left_alone():
+    food = Product.objects.create(
+        slug="light-beer", name="Light Beer", rating=2, full_description="Newer text", data={}
+    )
+    migration.publish(apps, None)
+    food.refresh_from_db()
+    assert (food.short_description, food.full_description) == ("", "Newer text")
+
+
 def test_drinks_are_sorted_and_figures_in_the_text_match_the_table():
     carbs = [migration.grams(weight, per_100_g) for _, _, weight, per_100_g, _, _ in migration.DRINKS]
     assert carbs == sorted(carbs)
@@ -87,6 +102,7 @@ def test_drinks_are_sorted_and_figures_in_the_text_match_the_table():
     assert round(migration.grams(per_fl_oz * 8, per_100_g), 1) == 6.1
     assert round(migration.grams(per_fl_oz * 8, alcohol) / migration.GRAMS_PER_US_DRINK, 1) == 1.8
     assert round(migration.grams(per_fl_oz * 750 / 29.5735, per_100_g)) == 19
+    assert 5 < migration.grams(per_fl_oz * 750 / 29.5735, alcohol) / migration.GRAMS_PER_US_DRINK < 6
     light, regular = (migration.grams(by_id[i][2], by_id[i][4]) for i in (168749, 168746))
     assert 0.77 < light / regular < 0.83
 
