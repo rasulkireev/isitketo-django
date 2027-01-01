@@ -6,6 +6,7 @@ Readers typed peanut butter and potato into the food search on 2026-12-31. Sourc
 - Peanut butter: jif.com, peanutbutter.com (Skippy) and smuckers.com.
 - Crown Royal: crownroyal.com, saq.com for the sugar in the canned lemonade, and the US rule for flavored spirits.
 - Bitter melon: MedlinePlus. Caffeine: the two studies that the pages already cited, PubMed 28177691 and 7132651.
+- Almond milk: bluediamond.com.
 """
 
 from datetime import datetime
@@ -240,13 +241,13 @@ ALMOND_MILK = f"""Unsweetened almond milk fits keto. Sweetened versions have add
 
 | Almond milk, 1 cup (240 ml) | Net carbs | Carbs |
 |---|---|---|
-| [Almond Breeze Unsweetened Original]({USDA.format(2757275)}) | 0 g | 1 g |
+| [Almond Breeze Unsweetened Original](https://www.bluediamond.com/brand/almond-breeze/ab-almondmilk/refrigerated-almondmilk/unsweetened-original/) | 0 to 1 g | 1 g |
 | [Silk Unsweetened Vanilla]({USDA.format(2795569)}) | 1 g | 1 g |
-| [Almond Breeze Original]({USDA.format(2757804)}), sweetened | 7 g | 8 g |
+| [Almond Breeze Original](https://www.bluediamond.com/brand/almond-breeze/ab-almondmilk/refrigerated-almondmilk/original/), sweetened | 7 to 8 g | 8 g |
 | [Vanilla, sweetened]({USDA.format(168751)}), average | 15 g | 16 g |
 | [Chocolate]({USDA.format(174820)}), average | 22 g | 23 g |
 
-Net carbs are total carbs minus fiber. The brand figures are whole grams from US labels. Keto diets often limit carbs to {KETO_LIMIT}.
+Net carbs are total carbs minus fiber. The brand figures are whole grams from US labels. Both Almond Breeze labels list less than 1 g of fiber, so we give a range. Keto diets often limit carbs to {KETO_LIMIT}.
 
 ### Is vanilla almond milk keto?
 
@@ -332,7 +333,7 @@ COFFEE = f"""Black coffee fits keto. What you add to it can change that:
 | [Heavy cream]({USDA.format(170859)}) | 1 tablespoon, 15 g | 0.4 g |
 | [Whole milk]({USDA.format(171265)}) | 1/4 cup, 61 g | 2.9 g |
 
-Keto diets often limit carbs to {KETO_LIMIT}. Instead of [sugar](/sugar), you can use [stevia](/stevia) or [erythritol](/erythritol). A latte has far more [milk](/milk) than a splash, so count it. Unsweetened [almond milk](/almond-milk) has 0 to 1 g of net carbs a cup.
+Keto diets often limit carbs to {KETO_LIMIT}. Instead of [sugar](/sugar), you can use [stevia](/stevia) or [erythritol](/erythritol). A latte has far more [milk](/milk) than a splash, so count it. Unsweetened [almond milk](/almond-milk) has up to about 1 g of net carbs a cup.
 
 ### Does coffee raise ketones?
 
@@ -386,7 +387,7 @@ CORRECTIONS = {
     },
     "almond-milk": {
         "expect": {"updated_at": at("2026-12-29T00:25:47.916667+00:00"), "rating": 5},
-        "short_description": "Unsweetened almond milk fits keto, with 0 to 1 g of net carbs a cup. Sweetened ones have about 7 to 22 g.",
+        "short_description": "Unsweetened almond milk fits keto, with up to about 1 g of net carbs a cup. Sweetened ones have about 7 to 22 g.",
         "full_description": ALMOND_MILK,
     },
     "colby-jack-cheese": {
