@@ -2,6 +2,12 @@
 
 ## 2027-01-01
 
+- Add a post that answers how much alcohol you can drink on keto, with the carbs in one and two servings of 12 drinks from
+  USDA figures, and what studies show about ketosis, low blood sugar and blood alcohol. Every alcoholic drink page links to it.
+- Rewrite the vodka page with USDA figures and mixers. Remove the claim that vodka will not kick you out of ketosis, which
+  no study we found has tested, and raise the rating by one to match gin and whiskey.
+- Correct the short answers on seven pages that contradicted their own figures: Bacardi Superior, High Noon, Bud Light,
+  Michelob Ultra, light beer, Petite Sirah and rosé. Suggest a measured 5 fl oz glass on the white wine page.
 - Compare seven current US labels on the peanut butter page, which readers opened from the food search. Remove a link to
   a page that does not exist, and stop recommending Peanut Butter Americano: its figure could not be confirmed and its
   old web address now leads to an unrelated site.
