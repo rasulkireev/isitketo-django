@@ -109,9 +109,9 @@ The calories come from the alcohol.
 
 {extra}### How much fits?
 
-Alcohol is the limit here, not carbs. The CDC says to stop at [one drink in a day for women and two for men]({CDC}). It also says that even moderate drinking may raise your risk of death and chronic disease, compared with not drinking. Do not drink if you are pregnant, are under 21, take medicine that interacts with alcohol or cannot control how much you drink. If you do not drink now, do not start.
+Alcohol is the limit here, not carbs. The CDC says to stop at [one drink in a day for women and two for men]({CDC}). It also says that even moderate drinking may raise your risk of death and chronic disease, compared with not drinking. Do not drink if you are or might be pregnant, are under 21, are recovering from alcohol use disorder, or cannot control how much you drink. The same goes for some medical conditions, such as some liver diseases, and for medicine that interacts with alcohol. If you do not drink now, do not start.
 
-Alcohol [slows fat burning]({FAT_BURNING}) for some hours. Its effect on ketosis in people on a keto diet has not been well tested. It can also cause [low blood sugar]({DIABETES}), most of all on an empty stomach. In people with diabetes, it can cause low or high blood sugar, so ask your care team before you drink. Read more about [how much alcohol you can drink on keto](/blog/how-much-alcohol-can-you-drink-on-keto).
+Alcohol [slows fat burning]({FAT_BURNING}) for some hours. Its effect on ketosis in people on a keto diet has not been well tested. It can also cause [low blood sugar]({DIABETES}), most of all on an empty stomach. The risk can last for hours after the last drink. Sweet mixers can raise blood sugar. Some diabetes medicines make a low more likely, so if you have diabetes, ask your care team before you drink. Read more about [how much alcohol you can drink on keto](/blog/how-much-alcohol-can-you-drink-on-keto).
 
 *Correction, January 2, 2027: {FIXED[self.fixed]}*
 """

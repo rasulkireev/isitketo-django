@@ -50,7 +50,7 @@ def test_pages_render_and_do_not_repeat_the_old_claims(slug):
         r"(?:won't|not|without) [^.]*(?:ketosis|blood sugar)", page.replace("has not been well tested", "")
     )
     assert migration.CDC in page
-    assert "Do not drink if you are pregnant" in page
+    assert "Do not drink if you are or might be pregnant" in page
     assert migration.DIABETES in page
 
 
