@@ -194,7 +194,7 @@ Use large, flexible leaves. A large butter lettuce leaf (15 g) has 0.2 g of net 
 
 The lettuce is. Watch sweet [dressings](/salad-dressing), croutons, dried fruit and candied nuts.
 
-*Correction, January 2, 2027: this page used to say that a whole head has about 5.6 g of net carbs. That is close for a small iceberg head, but a medium one has 9.5 g. We also added five kinds of lettuce.*
+*Correction, January 2, 2027: this page used to say that a whole head has about 5.6 g of net carbs. That is close for a small iceberg head or a head of green leaf, but a medium iceberg has 9.5 g. We also added five kinds of lettuce.*
 """
 
 JAVA_PLUMS = f"""Java plums, also called jamun or jambolan, are too high in carbs for a full portion on keto. USDA lists total carbs but no fiber, so we cannot give net carbs:
@@ -205,7 +205,7 @@ JAVA_PLUMS = f"""Java plums, also called jamun or jambolan, are too high in carb
 | 100 g | 15.6 g |
 | 1 cup, 135 g | 21.0 g |
 
-Net carbs will be a little lower than this. Keto diets often limit carbs to {KETO_LIMIT}, so a cup can use up a strict limit. USDA's fruits are very small, about 3 g each. Larger ones have more, so weigh them.
+Net carbs are total carbs minus fiber, so count the total until there is a fiber figure. Keto diets often limit carbs to {KETO_LIMIT}, so a cup can use up a strict limit. USDA's fruits are very small, about 3 g each. Larger ones have more, so weigh them.
 
 ### Is gulab jamun the same as jamun?
 

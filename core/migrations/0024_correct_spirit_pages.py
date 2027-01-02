@@ -7,7 +7,7 @@ Sources, read on 2027-01-02:
 - Brand figures and strengths: each producer's own site, linked on the page. Where a page says "our record", the figure
   is the one the page already had. The pour sizes are worked out from the calories in that record.
 - Drinking limits: CDC, "About Moderate Alcohol Use" (January 2025). Low blood sugar: MedlinePlus 000968.
-- Ketosis: see migration 0023. We found no study that measured it in people on a keto diet before and after a drink.
+- Fat burning: Siler 1999 (PMID 10539756), 8 men. Ketosis: see migration 0023. We found no study that measured it in people on a keto diet before and after a drink.
 """
 
 import re
@@ -22,6 +22,7 @@ BACKUP_KEY = "before_0024_correction"
 USDA = "https://fdc.nal.usda.gov/food-details/{}/nutrients"
 CDC = "https://www.cdc.gov/alcohol/about-alcohol-use/moderate-alcohol-use.html"
 DIABETES = "https://medlineplus.gov/ency/patientinstructions/000968.htm"
+FAT_BURNING = "https://pubmed.ncbi.nlm.nih.gov/10539756/"
 GRAMS_PER_US_DRINK = 14
 
 # Proof: USDA ID, then carbs, calories and grams of alcohol per 100 g.
@@ -53,6 +54,7 @@ FIXED = {
     "blood": f"this page used to say that this drink does not directly affect blood sugar. In fact, {LOW_SUGAR}.",
     "citron": "this page used to give 100 calories for 1 fl oz. That is too many for a vodka of normal strength.",
     "pour": "this page used to give the wrong size for the calories it listed.",
+    "hooters": "this page used to guess a 1.5 fl oz serving for 80 calories. That many calories match about 1.25 fl oz.",
     "general": "we replaced what this page said about ketosis and serving size.",
 }
 
@@ -81,6 +83,10 @@ class Spirit:
     @property
     def short_description(self):
         carbs = "0 g of carbs" if self.proofs[-1] != 86 else "almost no carbs"
+        if self.fixed == "citron":
+            return (
+                f"{self.name} should fit keto. Our record lists 0 g of carbs, but check the bottle. {SWEET[self.kind]}"
+            )
         return f"{self.name} fits keto. It has {carbs} in a 1.5 fl oz shot. {SWEET[self.kind]}"
 
     @property
@@ -103,9 +109,9 @@ The calories come from the alcohol.
 
 {extra}### How much fits?
 
-Alcohol is the limit here, not carbs. The CDC says to stop at [one drink in a day for women and two for men]({CDC}). It also says that even moderate drinking may raise your risk of death and chronic disease, compared with not drinking.
+Alcohol is the limit here, not carbs. The CDC says to stop at [one drink in a day for women and two for men]({CDC}). It also says that even moderate drinking may raise your risk of death and chronic disease, compared with not drinking. Do not drink if you are pregnant, are under 21, take medicine that interacts with alcohol or cannot control how much you drink. If you do not drink now, do not start.
 
-Alcohol slows fat burning for some hours. Its effect on ketosis in people on a keto diet has not been well tested. It can also cause [low blood sugar]({DIABETES}), most of all on an empty stomach. If you have diabetes, ask your care team before you drink. Read more about [how much alcohol you can drink on keto](/blog/how-much-alcohol-can-you-drink-on-keto).
+Alcohol [slows fat burning]({FAT_BURNING}) for some hours. Its effect on ketosis in people on a keto diet has not been well tested. It can also cause [low blood sugar]({DIABETES}), most of all on an empty stomach. In people with diabetes, it can cause low or high blood sugar, so ask your care team before you drink. Read more about [how much alcohol you can drink on keto](/blog/how-much-alcohol-can-you-drink-on-keto).
 
 *Correction, January 2, 2027: {FIXED[self.fixed]}*
 """
@@ -137,7 +143,7 @@ We could not open the producer's site to check how strong this bottle is. Look a
         proofs=(80, 86),
         extra="""### How big is the pour at Seasons 52?
 
-Our record lists 140 calories and 0 g of carbs, but not the size. That many calories match about 2 fl oz at 86 proof, which is about 1.4 US drinks. Ask for the size if you count drinks.""",
+Our record lists 140 calories and 0 g of carbs, but not the size. That many calories match about 2 fl oz at 86 proof, which is about 1.4 US drinks. That is already more than the CDC's daily limit for women. Ask for the size if you count drinks.""",
     ),
     Spirit(
         slug="brandy",
@@ -159,7 +165,7 @@ Often not. Many bottles sold as fruit brandy are sweetened, more like a [liqueur
         kind="vodka",
         fixed="citron",
         name="Absolut Citron",
-        intro="Absolut Citron is a lemon-flavored vodka. Our record lists 0 g of carbs, but we could not open the producer's site to check it.",
+        intro="Absolut Citron is a lemon-flavored vodka. Our record lists 0 g of carbs, but we could not open the producer's site to check it. The figures below apply if the bottle says 40% alcohol, which is 80 proof.",
         proofs=(80,),
         extra="""### Do all lemon vodkas have no carbs?
 
@@ -176,7 +182,7 @@ No. Some flavored vodkas have only flavoring, and others have added sugar. Words
         proofs=(80,),
         extra="""### Which Bacardi bottles have sugar?
 
-Check the flavored ones. Our records list about 2 g of carbs in 1 fl oz of [Bacardi Limón](/limon-by-bacardi), and more in the [coconut rum](/coconut-rum-by-bacardi).""",
+Check the flavored ones. Our records list about 2 g of carbs in 1 fl oz of [Bacardi Limón](/limon-by-bacardi), and 3.5 g in 1.5 fl oz of the [coconut rum](/coconut-rum-by-bacardi).""",
     ),
     Spirit(
         slug="handmade-vodka-by-titos",
@@ -228,7 +234,7 @@ Our record lists 70 calories. That matches about 1.1 fl oz, not a full 1.5 fl oz
         proofs=(80,),
         extra="""### How big is a single?
 
-Our record lists 120 calories for a single. That matches about 1.9 fl oz, or 1.2 US drinks. If it comes in a frozen drink or soda, the mixer can add a lot of sugar.""",
+Our record lists 120 calories for a single. That matches about 1.9 fl oz, or 1.2 US drinks. That is already more than the CDC's daily limit for women. If it comes in a frozen drink or soda, the mixer can add a lot of sugar.""",
     ),
     Spirit(
         slug="rum-80-proof-double-by-taco-bell",
@@ -248,7 +254,7 @@ Our record lists 250 calories for a double. That matches about 3.9 fl oz, or 2.6
         updated_at="2026-12-27T00:09:24.317479+00:00",
         rating=3,
         kind="tequila",
-        fixed="ketosis",
+        fixed="pour",
         name="Plain 80 proof tequila",
         intro="Some Taco Bell Cantina restaurants serve alcohol. Plain 80 proof tequila has 0 g of carbs.",
         proofs=(80,),
@@ -267,7 +273,7 @@ Our record lists 70 calories. That matches about 1.1 fl oz, not a full 1.5 fl oz
         proofs=(80,),
         extra="""### How big is a single?
 
-Our record lists 120 calories for a single. That matches about 1.9 fl oz, or 1.2 US drinks. If it comes in a frozen drink or soda, the mixer can add a lot of sugar.""",
+Our record lists 120 calories for a single. That matches about 1.9 fl oz, or 1.2 US drinks. That is already more than the CDC's daily limit for women. If it comes in a frozen drink or soda, the mixer can add a lot of sugar.""",
     ),
     Spirit(
         slug="rum-90-proof",
@@ -324,7 +330,7 @@ No. Patrón says that [tequilas can have added sugars](https://www.patrontequila
         updated_at="2026-12-27T00:09:24.289421+00:00",
         rating=3,
         kind="tequila",
-        fixed="ketosis",
+        fixed="hooters",
         name="Patrón tequila",
         intro="Patrón is a tequila made from 100% agave. The producer lists [0 g of carbs and 98 calories in 1.5 fl oz](https://www.patrontequila.com/faqs.html), with no added sugar.",
         proofs=(80,),
@@ -347,7 +353,7 @@ Not much for carbs. Blanco, reposado and añejo differ mainly in how long they a
 
 ### Is a margarita keto?
 
-Usually not. A 4 fl oz [margarita](USDA:2710638) has about 19 g of carbs from the sweet ingredients. Tequila with soda water and a squeeze of lime avoids most of that.""",
+Usually not. A 4 fl oz [margarita](USDA:2710638) has about 19 g of carbs from the sweet ingredients. USDA's typical drink is larger, about 7.5 fl oz, with 36 g. Tequila with soda water and a squeeze of lime avoids most of that.""",
     ),
     Spirit(
         slug="tequila-by-don-julio",
@@ -371,7 +377,7 @@ Usually not. A 4 fl oz [margarita](USDA:2710638) has about 19 g of carbs from th
         proofs=(80,),
         extra="""### Are Jose Cuervo margaritas keto?
 
-Do not assume so. Ready-to-drink margaritas and margarita mixes usually contain sugar. On average, a 4 fl oz [margarita](USDA:2710638) has about 19 g of carbs.""",
+Do not assume so. Ready-to-drink margaritas and margarita mixes usually contain sugar. On average, a 4 fl oz [margarita](USDA:2710638) has about 19 g of carbs. USDA's typical drink is larger, about 7.5 fl oz, with 36 g.""",
     ),
     Spirit(
         slug="vodka-by-absolut",
@@ -410,7 +416,7 @@ Yes. The producer says that the flavored vodkas also have [0 g of carbs and no a
         proofs=(80,),
         extra="""### What about flavored Ketel One?
 
-We found no carb figures on the producer's site for the flavored and canned versions, so check the label.""",
+The producer lists [0 g of carbs and 73 calories in 1.5 fl oz](https://www.ketelone.com/vodkas/ketel-one-botanical-grapefruit-rose) for Ketel One Botanical, which is 30% alcohol. We found no carb figures for Citroen or Oranje. Check the label on canned and premixed drinks.""",
     ),
     Spirit(
         slug="vodka-by-luksusowa",
@@ -475,7 +481,7 @@ The canned [Svedka Vodka Water](https://svedka.com/) lists 0 g of carbs and 90 c
         proofs=(80, 86),
         extra="""### Is honey or apple whiskey keto?
 
-Check first. Plain whiskey has almost no carbs, but the makers of Jack Daniel's say that their honey, fire, apple and blackberry bottles [contain a liqueur with sugar](https://www.jackdaniels.com/en-us/faqs).""",
+Check first, because these are often mixed with a sweet liqueur. Plain whiskey has almost no carbs, but Jack Daniel's lists [5 g in 1.5 fl oz of its honey version and 4 g in the apple one](https://nutrition.brown-forman.com/en-us/jack_daniels).""",
     ),
     Spirit(
         slug="white-rum-by-blue-chair-bay",
@@ -502,7 +508,9 @@ All the flavored ones. These are [the producer's figures](https://bluechairbayru
 | Mango Rum Cream | 8.6 g |
 | Pineapple Rum Cream | 9 g |
 | Coconut Spiced Rum Cream | 9 g |
-| Key Lime Rum Cream | 11 g |""",
+| Key Lime Rum Cream | 11 g |
+
+For Spiced, Coconut and Banana Rum Cream, the producer lists more sugar than carbs, so the true carbs may be higher.""",
     ),
     Spirit(
         slug="bourbon-whiskey-by-makers-mark",
@@ -515,7 +523,7 @@ All the flavored ones. These are [the producer's figures](https://bluechairbayru
         proofs=(90,),
         extra="""### Are the other Maker's Mark bottles different?
 
-Mainly in strength. Maker's Mark 101 is 101 proof, and Cask Strength is stronger than the standard bottle. A stronger shot has more calories and counts as more than one drink.""",
+Mainly in strength. Maker's Mark 101 is 101 proof, and Cask Strength is stronger than the standard bottle. A stronger shot has more calories and more alcohol. Even a standard 1.5 fl oz shot of Maker's Mark is 1.1 US drinks.""",
     ),
     Spirit(
         slug="kentucky-straight-bourbon-whiskey-by-woodford-reserve",
@@ -524,7 +532,7 @@ Mainly in strength. Maker's Mark 101 is 101 proof, and Cask Strength is stronger
         kind="whisky",
         fixed="ketosis",
         name="Woodford Reserve",
-        intro="Woodford Reserve is a bourbon at [45.2% alcohol](https://www.woodfordreserve.com/our-whiskey/bourbon/), which is about 90 proof. Our record lists 0 g of carbs, the same as USDA lists for spirits of this strength.",
+        intro="Woodford Reserve is a bourbon at [45.2% alcohol](https://www.woodfordreserve.com/our-whiskey/bourbon/), which is about 90 proof. The producer lists [0 g of carbs and 110 calories in 1.5 fl oz](https://nutrition.brown-forman.com/en-us/woodford_reserve).",
         proofs=(90,),
         extra="",
     ),
@@ -574,7 +582,7 @@ Our record for The Cheesecake Factory lists 80 calories. At 80 proof, that match
         kind="whisky",
         fixed="general",
         name="Plain well Scotch",
-        intro="Well Scotch is the house Scotch at The Cheesecake Factory. Plain Scotch has almost no carbs.",
+        intro="Well Scotch is the house Scotch at The Cheesecake Factory. Plain Scotch at 80 proof has 0 g of carbs.",
         proofs=(80,),
         extra="""### How big is the pour?
 
@@ -604,7 +612,15 @@ Our record for The Cheesecake Factory lists 80 calories. At 80 proof, that match
         proofs=(80,),
         extra="""### Is Jack Daniel's Honey, Fire or Apple keto?
 
-They are not carb-free. The producer says that Tennessee Honey, Fire, Apple and Blackberry are [blended with a liqueur that contains sugar](https://www.jackdaniels.com/en-us/faqs). It does not give the amounts there, so check the bottle.
+One small drink can fit, but they are not carb-free. They are [blended with a liqueur that contains sugar](https://www.jackdaniels.com/en-us/faqs). These are [the producer's figures](https://nutrition.brown-forman.com/en-us/jack_daniels) for 1.5 fl oz:
+
+| Jack Daniel's | Carbs |
+|---|---|
+| Old No. 7 | 0 g |
+| Tennessee Apple | 4 g |
+| Tennessee Blackberry | 4 g |
+| Tennessee Honey | 5 g |
+| Tennessee Fire | 6 g |
 
 ### Is Jack and Coke keto?
 
