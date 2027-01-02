@@ -1,5 +1,19 @@
 # Changelog
 
+## 2027-01-02
+
+- Add pages for marinara sauce, tapioca flour and vinegar. A reader looked for marinara sauce, pasta sauce, tapioca flour
+  and white vinegar in the food search on January 1 and found nothing. The marinara page compares eight US labels. Find
+  the pages by other names, such as "pasta sauce", "tapioca starch" and "white vinegar".
+- Rewrite 37 pages about plain spirits with USDA figures by strength, the producer's own figures where we could read them,
+  and the CDC limit. Most of them said or suggested that the drink does not affect ketosis or blood sugar. No study we
+  found tested ketosis in people on a keto diet, and alcohol can lower blood sugar. Several also gave the wrong size for
+  their calories.
+- Correct the java plum page: 21 g per cup is total carbs, because USDA has no fiber figure. Find it as "jamun".
+- Correct the lettuce page, which gave the carbs of a small iceberg head for any head. Compare five kinds.
+- Add cooked, frozen or canned portions to spaghetti squash, snow peas, pineapple, nectarines and shallots. Cover sugar
+  snap peas on the snow pea page. Lower the shallot rating by one to match onions.
+
 ## 2027-01-01 — Copyright year
 
 - Show the current year automatically in the site footer.
